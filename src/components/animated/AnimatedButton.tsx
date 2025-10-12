@@ -1,11 +1,7 @@
 /**
- * AnimatedButton Component
+ * AnimatedButton Component (Non-Reanimated Version)
  *
- * A button with smooth press animations and haptic feedback:
- * - Scale down on press
- * - Haptic feedback
- * - Loading spinner transition
- * - Disabled state handling
+ * A simple button without react-native-reanimated dependency
  */
 
 import React from 'react';
@@ -15,13 +11,8 @@ import {
   ViewStyle,
   TextStyle,
   ActivityIndicator,
-  Pressable,
+  TouchableOpacity,
 } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 
 interface AnimatedButtonProps {
@@ -49,82 +40,50 @@ export default function AnimatedButton({
   enableHaptics = true,
   hapticStyle = Haptics.ImpactFeedbackStyle.Medium,
 }: AnimatedButtonProps) {
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: scale.value }],
-      opacity: opacity.value,
-    };
-  });
-
-  const handlePressIn = () => {
+  const handlePress = () => {
     if (disabled || loading) return;
-
-    scale.value = withSpring(0.95, {
-      damping: 10,
-      stiffness: 400,
-    });
 
     if (enableHaptics) {
       Haptics.impactAsync(hapticStyle);
     }
-  };
 
-  const handlePressOut = () => {
-    if (disabled || loading) return;
-
-    scale.value = withSpring(1, {
-      damping: 10,
-      stiffness: 400,
-    });
-  };
-
-  const handlePress = () => {
-    if (disabled || loading) return;
     onPress();
   };
 
   const isDisabled = disabled || loading;
 
   return (
-    <Pressable
+    <TouchableOpacity
       onPress={handlePress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
       disabled={isDisabled}
+      activeOpacity={0.7}
+      style={[
+        styles.button,
+        styles[`button_${variant}`],
+        styles[`button_${size}`],
+        isDisabled && styles.button_disabled,
+        style,
+      ]}
     >
-      <Animated.View
-        style={[
-          styles.button,
-          styles[`button_${variant}`],
-          styles[`button_${size}`],
-          isDisabled && styles.button_disabled,
-          style,
-          animatedStyle,
-        ]}
-      >
-        {loading ? (
-          <ActivityIndicator
-            color={variant === 'primary' ? '#fff' : '#B084CC'}
-            size={size === 'small' ? 'small' : 'small'}
-          />
-        ) : (
-          <Text
-            style={[
-              styles.text,
-              styles[`text_${variant}`],
-              styles[`text_${size}`],
-              isDisabled && styles.text_disabled,
-              textStyle,
-            ]}
-          >
-            {title}
-          </Text>
-        )}
-      </Animated.View>
-    </Pressable>
+      {loading ? (
+        <ActivityIndicator
+          color={variant === 'primary' ? '#fff' : '#8B1538'}
+          size={size === 'small' ? 'small' : 'small'}
+        />
+      ) : (
+        <Text
+          style={[
+            styles.text,
+            styles[`text_${variant}`],
+            styles[`text_${size}`],
+            isDisabled && styles.text_disabled,
+            textStyle,
+          ]}
+        >
+          {title}
+        </Text>
+      )}
+    </TouchableOpacity>
   );
 }
 
@@ -137,15 +96,15 @@ const styles = StyleSheet.create({
   },
   // Variants
   button_primary: {
-    backgroundColor: '#B084CC',
+    backgroundColor: '#8B1538',
   },
   button_secondary: {
-    backgroundColor: '#E8DAEF',
+    backgroundColor: '#D4BC94',
   },
   button_outline: {
     backgroundColor: 'transparent',
     borderWidth: 2,
-    borderColor: '#B084CC',
+    borderColor: '#8B1538',
   },
   button_ghost: {
     backgroundColor: 'transparent',
@@ -178,13 +137,13 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   text_secondary: {
-    color: '#7E3FA3',
+    color: '#8B1538',
   },
   text_outline: {
-    color: '#B084CC',
+    color: '#8B1538',
   },
   text_ghost: {
-    color: '#B084CC',
+    color: '#8B1538',
   },
   text_small: {
     fontSize: 14,
