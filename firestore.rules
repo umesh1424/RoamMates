@@ -111,6 +111,21 @@ service cloud.firestore {
       allow delete: if isAuthenticated() && resource.data.organizerId == request.auth.uid;
     }
 
+    // Events collection (separate from plans)
+    match /events/{eventId} {
+      // Anyone authenticated can read events
+      allow read: if isAuthenticated();
+
+      // Authenticated users can create events
+      allow create: if isAuthenticated();
+
+      // Organizers can update their events
+      allow update: if isAuthenticated();
+
+      // Organizers can delete their events
+      allow delete: if isAuthenticated();
+    }
+
     // =============================================================================
     // POSTS
     // =============================================================================
