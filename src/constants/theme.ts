@@ -10,22 +10,22 @@
 // =============================================================================
 
 export const COLORS = {
-  // Primary Brand Colors
-  primary: '#6B4EFF',
-  primaryDark: '#5639CC',
-  primaryLight: '#8B75FF',
+  // Primary Brand Colors - Marriott Bonvoy Burgundy
+  primary: '#8B1538',
+  primaryDark: '#6B1028',
+  primaryLight: '#A8325A',
 
-  // Secondary Brand Color
-  secondary: '#FF6B9D',
+  // Secondary Brand Color - Marriott Gold
+  secondary: '#B8935C',
 
   // Marriott Brand Colors
-  marriottBurgundy: '#8B1A3A',
+  marriottBurgundy: '#8B1538',
   marriottGold: '#B8935C',
   marriottRed: '#D32F2F',
 
-  // Accent Colors
-  accent: '#FF6B9D',
-  accentLight: '#FFB8D1',
+  // Accent Colors - Gold tones
+  accent: '#B8935C',
+  accentLight: '#D4BC94',
 
   // Neutral Colors
   white: '#FFFFFF',
@@ -50,10 +50,10 @@ export const COLORS = {
   info: '#3B82F6',
   disabled: '#D1D5DB',
 
-  // Background
-  background: '#FFFFFF',
-  backgroundSecondary: '#F9FAFB',
-  backgroundTertiary: '#F3F4F6',
+  // Background - Elegant, premium feel
+  background: '#F8F7F5',
+  backgroundSecondary: '#F0EDE8',
+  backgroundTertiary: '#E8E5E0',
 
   // Text
   textPrimary: '#111827',
@@ -190,25 +190,25 @@ export const VIBE_TAGS = [
     id: 'foodie',
     label: 'Foodie',
     icon: '🍽️',
-    color: COLORS.marriottRed,
+    color: COLORS.primary,
   },
   {
     id: 'adventure',
     label: 'Adventure',
     icon: '⛰️',
-    color: COLORS.primary,
+    color: COLORS.marriottGold,
   },
   {
     id: 'nightlife',
     label: 'Nightlife',
     icon: '🎉',
-    color: COLORS.accent,
+    color: COLORS.primaryLight,
   },
   {
     id: 'culture',
     label: 'Culture',
     icon: '🎭',
-    color: COLORS.marriottGold,
+    color: COLORS.accent,
   },
   {
     id: 'wellness',
@@ -250,13 +250,13 @@ export const VIBE_TAGS = [
     id: 'art',
     label: 'Art',
     icon: '🎨',
-    color: COLORS.accent,
+    color: COLORS.primaryLight,
   },
   {
     id: 'music',
     label: 'Music',
     icon: '🎵',
-    color: COLORS.primary,
+    color: COLORS.accent,
   },
 ] as const;
 
@@ -268,7 +268,7 @@ export type VibeTagId = VibeTag['id'];
 // =============================================================================
 
 export const APP_CONFIG = {
-  name: 'Marriott Connect',
+  name: 'Marriott Voyage',
   version: '1.0.0',
 
   // Map Configuration
