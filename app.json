@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Marriott Connect",
+    "slug": "marriott-connect",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6B4EFF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.marriott.connect",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Marriott Connect needs your location to show nearby events and connect you with travelers at your hotel.",
+        "NSLocationAlwaysUsageDescription": "Marriott Connect needs your location to show nearby events and connect you with travelers at your hotel.",
+        "NSCameraUsageDescription": "Marriott Connect needs access to your camera to take profile photos and share moments.",
+        "NSPhotoLibraryUsageDescription": "Marriott Connect needs access to your photos to set your profile picture and share moments.",
+        "NSPhotoLibraryAddUsageDescription": "Marriott Connect needs permission to save photos to your library."
+      }
+    },
+    "android": {
+      "package": "com.marriott.connect",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6B4EFF"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Marriott Connect to use your location to show nearby events and connect you with travelers at your hotel."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Marriott Connect needs access to your photos to set your profile picture and share moments.",
+          "cameraPermission": "Marriott Connect needs access to your camera to take profile photos and share moments."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    }
+  }
+}
