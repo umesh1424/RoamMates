@@ -546,8 +546,9 @@ export async function seedRSVPs(): Promise<void> {
   const eventsByHotel: Record<string, any[]> = {};
 
   eventsSnapshot.forEach((doc) => {
-    const event = { id: doc.id, ...doc.data() };
-    const hotelId = event.hotelId;
+    const eventData = doc.data();
+    const event = { id: doc.id, ...eventData };
+    const hotelId = eventData.hotelId as string;
     if (!eventsByHotel[hotelId]) {
       eventsByHotel[hotelId] = [];
     }

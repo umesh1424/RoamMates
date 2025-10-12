@@ -46,17 +46,17 @@ const darkTheme: Theme = {
   colors: {
     ...COLORS,
     // Override colors for dark mode
-    background: '#111827',
-    backgroundSecondary: '#1F2937',
-    backgroundTertiary: '#374151',
-    textPrimary: '#FFFFFF',
-    textSecondary: '#D1D5DB',
+    background: '#111827' as typeof COLORS.background,
+    backgroundSecondary: '#1F2937' as typeof COLORS.backgroundSecondary,
+    backgroundTertiary: '#374151' as typeof COLORS.backgroundTertiary,
+    textPrimary: '#FFFFFF' as typeof COLORS.textPrimary,
+    textSecondary: '#D1D5DB' as typeof COLORS.textSecondary,
     textTertiary: '#9CA3AF',
-    border: '#374151',
-    borderLight: '#1F2937',
-    borderDark: '#4B5563',
-    white: '#111827',
-    black: '#FFFFFF',
+    border: '#374151' as typeof COLORS.border,
+    borderLight: '#1F2937' as typeof COLORS.borderLight,
+    borderDark: '#4B5563' as typeof COLORS.borderDark,
+    white: '#111827' as typeof COLORS.white,
+    black: '#FFFFFF' as typeof COLORS.black,
   },
 };
 

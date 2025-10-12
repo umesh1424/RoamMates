@@ -11,8 +11,6 @@
 import { initializeApp, FirebaseApp, getApps } from 'firebase/app';
 import {
   getAuth,
-  initializeAuth,
-  getReactNativePersistence,
   Auth,
 } from 'firebase/auth';
 import {
@@ -23,7 +21,6 @@ import {
   Firestore,
 } from 'firebase/firestore';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   FIREBASE_API_KEY,
   FIREBASE_AUTH_DOMAIN,
@@ -102,11 +99,9 @@ const initializeFirebaseApp = () => {
       _app = initializeApp(firebaseConfig);
       console.log('Firebase App initialized successfully');
 
-      // Initialize Auth with AsyncStorage persistence
-      _auth = initializeAuth(_app, {
-        persistence: getReactNativePersistence(AsyncStorage),
-      });
-      console.log('Firebase Auth initialized with AsyncStorage persistence');
+      // Initialize Auth
+      _auth = getAuth(_app);
+      console.log('Firebase Auth initialized');
 
       // Initialize Firestore with offline persistence
       _db = initializeFirestore(_app, {
