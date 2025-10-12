@@ -4,7 +4,7 @@
  * Comprehensive seed data for demonstration and testing purposes
  */
 
-import { collection, doc, setDoc, writeBatch, Timestamp } from 'firebase/firestore';
+import { collection, doc, setDoc, writeBatch, Timestamp, getDocs } from 'firebase/firestore';
 import { db } from './config';
 
 // =============================================================================
@@ -526,6 +526,81 @@ export async function seedChats(): Promise<void> {
 }
 
 /**
+ * Seed RSVPs - Link users to events based on their hotel location
+ */
+export async function seedRSVPs(): Promise<void> {
+  console.log('Seeding RSVPs...');
+  let totalRSVPs = 0;
+
+  // Group users by hotel
+  const usersByHotel = MOCK_USERS.reduce((acc, user) => {
+    if (!acc[user.currentHotelId]) {
+      acc[user.currentHotelId] = [];
+    }
+    acc[user.currentHotelId].push(user);
+    return acc;
+  }, {} as Record<string, typeof MOCK_USERS>);
+
+  // Get all events from Firestore (since they were just seeded)
+  const eventsSnapshot = await getDocs(collection(db, 'events'));
+  const eventsByHotel: Record<string, any[]> = {};
+
+  eventsSnapshot.forEach((doc) => {
+    const event = { id: doc.id, ...doc.data() };
+    const hotelId = event.hotelId;
+    if (!eventsByHotel[hotelId]) {
+      eventsByHotel[hotelId] = [];
+    }
+    eventsByHotel[hotelId].push(event);
+  });
+
+  // Create RSVPs for each hotel
+  for (const [hotelId, users] of Object.entries(usersByHotel)) {
+    const events = eventsByHotel[hotelId] || [];
+    const batch = writeBatch(db);
+    let batchCount = 0;
+
+    // For each event at this hotel, assign 30-70% of users from that hotel
+    for (const event of events) {
+      const numRSVPs = Math.floor(users.length * (0.3 + Math.random() * 0.4));
+      const shuffledUsers = [...users].sort(() => 0.5 - Math.random());
+      const attendees = shuffledUsers.slice(0, numRSVPs);
+
+      for (const user of attendees) {
+        const rsvpId = `rsvp_${event.id}_${user.id}`;
+        const rsvpRef = doc(db, 'plan_rsvps', rsvpId);
+        batch.set(rsvpRef, {
+          planId: event.id,
+          userId: user.id,
+          userName: user.displayName,
+          userAvatar: user.profileImage,
+          status: 'going',
+          createdAt: Timestamp.now(),
+        });
+
+        totalRSVPs++;
+        batchCount++;
+
+        // Commit every 500 operations (Firestore limit)
+        if (batchCount >= 450) {
+          await batch.commit();
+          batchCount = 0;
+        }
+      }
+    }
+
+    // Commit remaining operations
+    if (batchCount > 0) {
+      await batch.commit();
+    }
+
+    console.log(`✅ Seeded RSVPs for ${hotelId.replace('hotel_', '')}`);
+  }
+
+  console.log(`✅ Total RSVPs seeded: ${totalRSVPs}`);
+}
+
+/**
  * Seed bookings into Firestore
  */
 export async function seedBookings(): Promise<void> {
@@ -642,6 +717,7 @@ export async function seedAll(): Promise<void> {
     await seedUsers();
     await seedHotels();
     await seedPlans();
+    await seedRSVPs(); // Link users to events by location
     await seedFriendships();
     await seedChats();
     await seedBookings();
@@ -693,16 +769,28 @@ export function getDemoPersona(personaName: 'sarah' | 'mike' | 'jenny' | 'alex')
 /**
  * Export demo data summary
  */
-export function getDemoDataSummary() {
+export async function getDemoDataSummary() {
+  // Get actual counts from Firestore
+  const [events, rsvps, friendships, chats, messages, bookings, posts] = await Promise.all([
+    getDocs(collection(db, 'events')),
+    getDocs(collection(db, 'plan_rsvps')),
+    getDocs(collection(db, 'friendships')),
+    getDocs(collection(db, 'chats')),
+    getDocs(collection(db, 'messages')),
+    getDocs(collection(db, 'bookings')),
+    getDocs(collection(db, 'posts')),
+  ]);
+
   return {
     users: MOCK_USERS.length,
     hotels: MOCK_HOTELS.length,
-    eventsPerHotel: '~20-25',
-    totalEvents: '~100-125',
-    friendships: '~20-25',
-    chats: '2',
-    bookings: '~10',
-    posts: '3',
+    totalEvents: events.size,
+    rsvps: rsvps.size,
+    friendships: friendships.size,
+    chats: chats.size,
+    messages: messages.size,
+    bookings: bookings.size,
+    posts: posts.size,
     demoPersonas: ['Sarah Chen', 'Mike Rodriguez', 'Jenny Park', 'Alex Tanaka'],
   };
 }

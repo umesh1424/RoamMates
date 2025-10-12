@@ -59,11 +59,34 @@ export default function EventsScreen() {
       const eventsRef = collection(firestore, 'events');
       const now = new Date();
 
-      // Query events from Firestore
-      const q = query(
-        eventsRef,
-        orderBy('startTime', 'asc')
-      );
+      // Get user's current hotel from users_public collection
+      let userHotelId = null;
+      if (user?.uid) {
+        try {
+          const userDoc = await getDocs(query(collection(firestore, 'users_public'), where('__name__', '==', user.uid)));
+          if (!userDoc.empty) {
+            userHotelId = userDoc.docs[0].data().currentHotelId;
+          }
+        } catch (err) {
+          console.log('Could not fetch user hotel:', err);
+        }
+      }
+
+      // Query events from Firestore - filter by user's hotel if available
+      let q;
+      if (userHotelId) {
+        q = query(
+          eventsRef,
+          where('hotelId', '==', userHotelId),
+          orderBy('startTime', 'asc')
+        );
+      } else {
+        // Fallback: show all events if user hotel not found
+        q = query(
+          eventsRef,
+          orderBy('startTime', 'asc')
+        );
+      }
 
       const snapshot = await getDocs(q);
       const eventsData: Event[] = [];

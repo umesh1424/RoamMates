@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, SIZES } from '../constants/theme';
 import { SCREEN_NAMES } from '../lib/types/navigation';
+import { collection, query, where, getDocs, limit } from 'firebase/firestore';
+import { firestore } from '../lib/firebase/config';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = width - SIZES.padding * 2;
@@ -26,12 +28,52 @@ interface Event {
   };
 }
 
+interface Attendee {
+  userId: string;
+  userName: string;
+  userAvatar: string;
+}
+
 interface EventCardProps {
   event: Event;
 }
 
 export default function EventCard({ event }: EventCardProps) {
   const navigation = useNavigation();
+  const [attendees, setAttendees] = useState<Attendee[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadAttendees();
+  }, [event.id]);
+
+  const loadAttendees = async () => {
+    try {
+      const rsvpsQuery = query(
+        collection(firestore, 'plan_rsvps'),
+        where('planId', '==', event.id),
+        limit(5) // Show first 5 attendees
+      );
+
+      const snapshot = await getDocs(rsvpsQuery);
+      const attendeesData: Attendee[] = [];
+
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        attendeesData.push({
+          userId: data.userId,
+          userName: data.userName,
+          userAvatar: data.userAvatar || '👤',
+        });
+      });
+
+      setAttendees(attendeesData);
+    } catch (error) {
+      console.error('Error loading attendees:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formatDate = (date: Date) => {
     const today = new Date();
@@ -132,6 +174,31 @@ export default function EventCard({ event }: EventCardProps) {
             {event.vibes.length > 3 && (
               <Text style={styles.moreVibes}>+{event.vibes.length - 3}</Text>
             )}
+          </View>
+        )}
+
+        {/* Attendees */}
+        {!loading && attendees.length > 0 && (
+          <View style={styles.attendeesContainer}>
+            <View style={styles.attendeesAvatars}>
+              {attendees.slice(0, 4).map((attendee, index) => (
+                <View
+                  key={attendee.userId}
+                  style={[styles.avatarCircle, { marginLeft: index > 0 ? -8 : 0 }]}
+                >
+                  <Text style={styles.avatarEmoji}>{attendee.userAvatar}</Text>
+                </View>
+              ))}
+              {event.currentRSVPs > 4 && (
+                <View style={[styles.avatarCircle, styles.moreAvatars, { marginLeft: -8 }]}>
+                  <Text style={styles.moreAvatarsText}>+{event.currentRSVPs - 4}</Text>
+                </View>
+              )}
+            </View>
+            <Text style={styles.attendeesText}>
+              {attendees[0]?.userName}
+              {attendees.length > 1 && ` and ${event.currentRSVPs - 1} others`} going
+            </Text>
           </View>
         )}
 
@@ -292,6 +359,40 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     alignSelf: 'center',
     marginLeft: 4,
+  },
+  attendeesContainer: {
+    marginTop: 12,
+    marginBottom: 8,
+  },
+  attendeesAvatars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  avatarCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.primaryLight,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: COLORS.white,
+  },
+  avatarEmoji: {
+    fontSize: 16,
+  },
+  moreAvatars: {
+    backgroundColor: COLORS.background,
+  },
+  moreAvatarsText: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: COLORS.textSecondary,
+  },
+  attendeesText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
   },
   capacitySection: {
     marginTop: 12,
