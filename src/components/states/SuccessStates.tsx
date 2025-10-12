@@ -1,20 +1,11 @@
 /**
  * Success State Components
  *
- * Success indicators and celebration animations
+ * Success indicators and celebration (simplified without reanimated)
  */
 
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Modal, ViewStyle } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-  withSequence,
-  withTiming,
-  withDelay,
-  runOnJS,
-} from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { AnimatedButton } from '../animated';
 
@@ -30,7 +21,7 @@ interface SuccessModalProps {
 }
 
 /**
- * Success modal with animation
+ * Success modal
  */
 export function SuccessModal({
   visible,
@@ -42,72 +33,31 @@ export function SuccessModal({
   autoClose = false,
   autoCloseDelay = 2000,
 }: SuccessModalProps) {
-  const scale = useSharedValue(0);
-  const opacity = useSharedValue(0);
-  const checkScale = useSharedValue(0);
-
   useEffect(() => {
     if (visible) {
       // Haptic feedback
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
-      // Background animation
-      opacity.value = withTiming(1, { duration: 200 });
-
-      // Circle animation
-      scale.value = withSequence(
-        withSpring(1.2, { damping: 10, stiffness: 200 }),
-        withSpring(1, { damping: 10, stiffness: 200 })
-      );
-
-      // Checkmark animation (delayed)
-      checkScale.value = withDelay(
-        200,
-        withSpring(1, { damping: 10, stiffness: 300 })
-      );
-
       // Auto close if enabled
       if (autoClose) {
         const timer = setTimeout(() => {
-          opacity.value = withTiming(0, { duration: 300 });
-          scale.value = withTiming(0.8, { duration: 300 }, () => {
-            runOnJS(onClose)();
-          });
+          onClose();
         }, autoCloseDelay);
 
         return () => clearTimeout(timer);
       }
-    } else {
-      // Reset values
-      scale.value = 0;
-      opacity.value = 0;
-      checkScale.value = 0;
     }
   }, [visible, autoClose, autoCloseDelay, onClose]);
-
-  const overlayStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
-  const circleStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
-  const checkStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: checkScale.value }],
-  }));
 
   if (!visible) return null;
 
   return (
-    <Modal transparent visible={visible} animationType="none">
-      <Animated.View style={[styles.successOverlay, overlayStyle]}>
+    <Modal transparent visible={visible} animationType="fade">
+      <View style={styles.successOverlay}>
         <View style={styles.successContent}>
-          <Animated.View style={[styles.successCircle, circleStyle]}>
-            <Animated.Text style={[styles.successIcon, checkStyle]}>
-              {icon}
-            </Animated.Text>
-          </Animated.View>
+          <View style={styles.successCircle}>
+            <Text style={styles.successIcon}>{icon}</Text>
+          </View>
 
           <Text style={styles.successTitle}>{title}</Text>
           {message && <Text style={styles.successMessage}>{message}</Text>}
@@ -122,7 +72,7 @@ export function SuccessModal({
             />
           )}
         </View>
-      </Animated.View>
+      </View>
     </Modal>
   );
 }
@@ -137,28 +87,13 @@ interface InlineSuccessProps {
 }
 
 export function InlineSuccess({ message, visible = true, style }: InlineSuccessProps) {
-  const scale = useSharedValue(0);
-  const opacity = useSharedValue(0);
-
-  useEffect(() => {
-    if (visible) {
-      scale.value = withSpring(1, { damping: 12, stiffness: 200 });
-      opacity.value = withTiming(1, { duration: 200 });
-    }
-  }, [visible]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
-
   if (!visible) return null;
 
   return (
-    <Animated.View style={[styles.inlineSuccess, style, animatedStyle]}>
+    <View style={[styles.inlineSuccess, style]}>
       <Text style={styles.inlineSuccessIcon}>✓</Text>
       <Text style={styles.inlineSuccessText}>{message}</Text>
-    </Animated.View>
+    </View>
   );
 }
 
@@ -173,61 +108,32 @@ interface PointsEarnedProps {
 }
 
 export function PointsEarned({ visible, points, reason, onClose }: PointsEarnedProps) {
-  const scale = useSharedValue(0);
-  const opacity = useSharedValue(0);
-  const pointsOpacity = useSharedValue(0);
-
   useEffect(() => {
     if (visible) {
       // Haptic feedback
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
-      opacity.value = withTiming(1, { duration: 200 });
-      scale.value = withSequence(
-        withSpring(1.3, { damping: 8, stiffness: 150 }),
-        withSpring(1, { damping: 8, stiffness: 150 })
-      );
-
-      pointsOpacity.value = withDelay(300, withTiming(1, { duration: 300 }));
-
       // Auto close after 2.5 seconds
       const timer = setTimeout(() => {
-        opacity.value = withTiming(0, { duration: 300 });
-        scale.value = withTiming(0.8, { duration: 300 }, () => {
-          runOnJS(onClose)();
-        });
+        onClose();
       }, 2500);
 
       return () => clearTimeout(timer);
     }
   }, [visible, onClose]);
 
-  const overlayStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
-  const contentStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
-  const pointsStyle = useAnimatedStyle(() => ({
-    opacity: pointsOpacity.value,
-  }));
-
   if (!visible) return null;
 
   return (
-    <Modal transparent visible={visible} animationType="none">
-      <Animated.View style={[styles.pointsOverlay, overlayStyle]}>
-        <Animated.View style={[styles.pointsContent, contentStyle]}>
+    <Modal transparent visible={visible} animationType="fade">
+      <View style={styles.pointsOverlay}>
+        <View style={styles.pointsContent}>
           <Text style={styles.pointsIcon}>⭐</Text>
-          <Animated.Text style={[styles.pointsAmount, pointsStyle]}>
-            +{points}
-          </Animated.Text>
+          <Text style={styles.pointsAmount}>+{points}</Text>
           <Text style={styles.pointsLabel}>Points Earned!</Text>
           {reason && <Text style={styles.pointsReason}>{reason}</Text>}
-        </Animated.View>
-      </Animated.View>
+        </View>
+      </View>
     </Modal>
   );
 }
@@ -250,10 +156,6 @@ export function BadgeEarned({
   description,
   onClose,
 }: BadgeEarnedProps) {
-  const scale = useSharedValue(0);
-  const rotation = useSharedValue(0);
-  const opacity = useSharedValue(0);
-
   useEffect(() => {
     if (visible) {
       // Triple tap celebration haptic
@@ -266,40 +168,19 @@ export function BadgeEarned({
           });
         }, 100);
       });
-
-      opacity.value = withTiming(1, { duration: 200 });
-      scale.value = withSequence(
-        withSpring(1.4, { damping: 8, stiffness: 120 }),
-        withSpring(1, { damping: 8, stiffness: 120 })
-      );
-
-      // Rotate badge slightly
-      rotation.value = withSequence(
-        withTiming(10, { duration: 100 }),
-        withTiming(-10, { duration: 200 }),
-        withTiming(0, { duration: 100 })
-      );
     }
   }, [visible]);
-
-  const overlayStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
-  const badgeStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }, { rotate: `${rotation.value}deg` }],
-  }));
 
   if (!visible) return null;
 
   return (
-    <Modal transparent visible={visible} animationType="none">
-      <Animated.View style={[styles.badgeOverlay, overlayStyle]}>
+    <Modal transparent visible={visible} animationType="fade">
+      <View style={styles.badgeOverlay}>
         <View style={styles.badgeContent}>
           <Text style={styles.badgeTitle}>New Badge Earned!</Text>
-          <Animated.View style={[styles.badgeIconContainer, badgeStyle]}>
+          <View style={styles.badgeIconContainer}>
             <Text style={styles.badgeIconLarge}>{badgeIcon}</Text>
-          </Animated.View>
+          </View>
           <Text style={styles.badgeName}>{badgeName}</Text>
           {description && <Text style={styles.badgeDescription}>{description}</Text>}
           <AnimatedButton
@@ -310,7 +191,7 @@ export function BadgeEarned({
             style={styles.badgeButton}
           />
         </View>
-      </Animated.View>
+      </View>
     </Modal>
   );
 }

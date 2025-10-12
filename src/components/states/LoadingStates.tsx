@@ -1,19 +1,11 @@
 /**
  * Loading State Components
  *
- * Various loading indicators for different scenarios
+ * Various loading indicators for different scenarios (simplified without reanimated)
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, ViewStyle } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-  Easing,
-} from 'react-native-reanimated';
 import { LoadingSpinner } from '../animated';
 
 interface LoadingStateProps {
@@ -25,41 +17,13 @@ interface LoadingStateProps {
  * Full screen loading with logo/brand
  */
 export function FullScreenLoader({ message = 'Loading...', style }: LoadingStateProps) {
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-
-  useEffect(() => {
-    scale.value = withRepeat(
-      withSequence(
-        withTiming(1.1, { duration: 1000, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 1000, easing: Easing.inOut(Easing.ease) })
-      ),
-      -1,
-      false
-    );
-
-    opacity.value = withRepeat(
-      withSequence(
-        withTiming(0.5, { duration: 1000, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 1000, easing: Easing.inOut(Easing.ease) })
-      ),
-      -1,
-      false
-    );
-  }, []);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
-
   return (
     <View style={[styles.fullScreenLoader, style]}>
-      <Animated.View style={[styles.logoContainer, animatedStyle]}>
+      <View style={styles.logoContainer}>
         <Text style={styles.logo}>🏨</Text>
-      </Animated.View>
+      </View>
       <Text style={styles.loadingText}>{message}</Text>
-      <LoadingSpinner size={40} color="#B084CC" />
+      <LoadingSpinner size={40} color="#8B1538" />
     </View>
   );
 }
@@ -70,7 +34,7 @@ export function FullScreenLoader({ message = 'Loading...', style }: LoadingState
 export function InlineLoader({ message, style }: LoadingStateProps) {
   return (
     <View style={[styles.inlineLoader, style]}>
-      <ActivityIndicator size="small" color="#B084CC" />
+      <ActivityIndicator size="small" color="#8B1538" />
       {message && <Text style={styles.inlineText}>{message}</Text>}
     </View>
   );
@@ -83,7 +47,7 @@ export function LoadingOverlay({ message = 'Loading...', style }: LoadingStatePr
   return (
     <View style={[styles.loadingOverlay, style]}>
       <View style={styles.overlayContent}>
-        <LoadingSpinner size={50} color="#B084CC" />
+        <LoadingSpinner size={50} color="#8B1538" />
         <Text style={styles.overlayText}>{message}</Text>
       </View>
     </View>
@@ -96,7 +60,7 @@ export function LoadingOverlay({ message = 'Loading...', style }: LoadingStatePr
 export function LoadingMoreFooter({ message = 'Loading more...', style }: LoadingStateProps) {
   return (
     <View style={[styles.loadingMoreFooter, style]}>
-      <ActivityIndicator size="small" color="#B084CC" />
+      <ActivityIndicator size="small" color="#8B1538" />
       <Text style={styles.loadingMoreText}>{message}</Text>
     </View>
   );
@@ -108,7 +72,7 @@ export function LoadingMoreFooter({ message = 'Loading more...', style }: Loadin
 export function RefreshingHeader({ style }: { style?: ViewStyle }) {
   return (
     <View style={[styles.refreshingHeader, style]}>
-      <ActivityIndicator size="small" color="#B084CC" />
+      <ActivityIndicator size="small" color="#8B1538" />
       <Text style={styles.refreshingText}>Refreshing...</Text>
     </View>
   );
@@ -118,32 +82,11 @@ export function RefreshingHeader({ style }: { style?: ViewStyle }) {
  * Content loading placeholder
  */
 export function ContentLoader({ style }: { style?: ViewStyle }) {
-  const opacity = useSharedValue(0.3);
-
-  useEffect(() => {
-    opacity.value = withRepeat(
-      withSequence(
-        withTiming(0.7, { duration: 800 }),
-        withTiming(0.3, { duration: 800 })
-      ),
-      -1,
-      false
-    );
-  }, []);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
   return (
     <View style={[styles.contentLoader, style]}>
-      <Animated.View style={[styles.contentLoaderBar, animatedStyle]} />
-      <Animated.View
-        style={[styles.contentLoaderBar, styles.contentLoaderBarShort, animatedStyle]}
-      />
-      <Animated.View
-        style={[styles.contentLoaderBar, styles.contentLoaderBarMedium, animatedStyle]}
-      />
+      <View style={styles.contentLoaderBar} />
+      <View style={[styles.contentLoaderBar, styles.contentLoaderBarShort]} />
+      <View style={[styles.contentLoaderBar, styles.contentLoaderBarMedium]} />
     </View>
   );
 }
@@ -158,19 +101,6 @@ interface UploadingProps {
 }
 
 export function UploadingProgress({ progress, message = 'Uploading...', style }: UploadingProps) {
-  const width = useSharedValue(0);
-
-  useEffect(() => {
-    width.value = withTiming(progress, {
-      duration: 300,
-      easing: Easing.out(Easing.ease),
-    });
-  }, [progress]);
-
-  const progressStyle = useAnimatedStyle(() => ({
-    width: `${width.value}%`,
-  }));
-
   return (
     <View style={[styles.uploadingContainer, style]}>
       <View style={styles.uploadingHeader}>
@@ -178,7 +108,7 @@ export function UploadingProgress({ progress, message = 'Uploading...', style }:
         <Text style={styles.uploadingPercent}>{Math.round(progress)}%</Text>
       </View>
       <View style={styles.progressBar}>
-        <Animated.View style={[styles.progressFill, progressStyle]} />
+        <View style={[styles.progressFill, { width: `${progress}%` }]} />
       </View>
     </View>
   );
@@ -191,7 +121,7 @@ export function ProcessingLoader({ message = 'Processing...', style }: LoadingSt
   return (
     <View style={[styles.processingLoader, style]}>
       <View style={styles.processingContent}>
-        <LoadingSpinner size={40} color="#B084CC" />
+        <LoadingSpinner size={40} color="#8B1538" />
         <Text style={styles.processingText}>{message}</Text>
         <Text style={styles.processingSubtext}>This may take a moment</Text>
       </View>
@@ -316,7 +246,7 @@ const styles = StyleSheet.create({
   },
   uploadingPercent: {
     fontSize: 14,
-    color: '#B084CC',
+    color: '#8B1538',
     fontWeight: '600',
   },
   progressBar: {
@@ -327,7 +257,7 @@ const styles = StyleSheet.create({
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#B084CC',
+    backgroundColor: '#8B1538',
     borderRadius: 4,
   },
   // Processing Loader

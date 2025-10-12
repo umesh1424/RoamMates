@@ -1,21 +1,11 @@
 /**
  * AnimatedCard Component
  *
- * A card component with smooth animations:
- * - Scale on press (spring animation)
- * - Fade in on mount
- * - Slide in from bottom
+ * A card component with press feedback (simplified without reanimated)
  */
 
-import React, { useEffect } from 'react';
-import { StyleSheet, ViewStyle, Pressable } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-  withTiming,
-  Easing,
-} from 'react-native-reanimated';
+import React from 'react';
+import { StyleSheet, ViewStyle, Pressable, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 interface AnimatedCardProps {
@@ -35,76 +25,35 @@ export default function AnimatedCard({
   enableHaptics = true,
   delay = 0,
 }: AnimatedCardProps) {
-  const scale = useSharedValue(1);
-  const opacity = useSharedValue(0);
-  const translateY = useSharedValue(20);
-
-  // Entrance animation on mount
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      opacity.value = withTiming(1, {
-        duration: 400,
-        easing: Easing.out(Easing.ease),
-      });
-      translateY.value = withSpring(0, {
-        damping: 15,
-        stiffness: 100,
-      });
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [delay]);
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        { scale: scale.value },
-        { translateY: translateY.value },
-      ],
-      opacity: opacity.value,
-    };
-  });
-
-  const handlePressIn = () => {
+  const handlePress = () => {
     if (disabled) return;
-
-    scale.value = withSpring(0.97, {
-      damping: 10,
-      stiffness: 400,
-    });
 
     if (enableHaptics) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
-  };
 
-  const handlePressOut = () => {
-    if (disabled) return;
-
-    scale.value = withSpring(1, {
-      damping: 10,
-      stiffness: 400,
-    });
+    onPress?.();
   };
 
   if (!onPress) {
     return (
-      <Animated.View style={[styles.card, style, animatedStyle]}>
+      <View style={[styles.card, style]}>
         {children}
-      </Animated.View>
+      </View>
     );
   }
 
   return (
     <Pressable
-      onPress={onPress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
+      onPress={handlePress}
       disabled={disabled}
+      style={({ pressed }) => [
+        styles.card,
+        style,
+        pressed && styles.pressed,
+      ]}
     >
-      <Animated.View style={[styles.card, style, animatedStyle]}>
-        {children}
-      </Animated.View>
+      {children}
     </Pressable>
   );
 }
@@ -122,5 +71,8 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
+  },
+  pressed: {
+    opacity: 0.7,
   },
 });

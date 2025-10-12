@@ -1,14 +1,10 @@
 /**
  * AnimatedModal Component
  *
- * A modal with smooth animations:
- * - Slide up from bottom
- * - Fade background overlay
- * - Gesture to dismiss
- * - Smooth transitions
+ * A modal component (simplified without reanimated)
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   Modal,
   StyleSheet,
@@ -18,18 +14,9 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-  withTiming,
-  runOnJS,
-} from 'react-native-reanimated';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import * as Haptics from 'expo-haptics';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
-const DISMISS_THRESHOLD = 100;
 
 interface AnimatedModalProps {
   visible: boolean;
@@ -50,50 +37,6 @@ export default function AnimatedModal({
   enableHaptics = true,
   animationType = 'slide',
 }: AnimatedModalProps) {
-  const translateY = useSharedValue(SCREEN_HEIGHT);
-  const opacity = useSharedValue(0);
-  const context = useSharedValue({ startY: 0 });
-
-  useEffect(() => {
-    if (visible) {
-      // Opening animation
-      if (animationType === 'slide') {
-        translateY.value = withSpring(0, {
-          damping: 30,
-          stiffness: 300,
-        });
-      }
-      opacity.value = withTiming(1, { duration: 300 });
-
-      if (enableHaptics) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      }
-    } else {
-      // Closing animation
-      if (animationType === 'slide') {
-        translateY.value = withTiming(SCREEN_HEIGHT, { duration: 300 });
-      }
-      opacity.value = withTiming(0, { duration: 300 });
-    }
-  }, [visible, animationType, enableHaptics]);
-
-  const modalAnimatedStyle = useAnimatedStyle(() => {
-    if (animationType === 'slide') {
-      return {
-        transform: [{ translateY: translateY.value }],
-      };
-    }
-    return {
-      opacity: opacity.value,
-    };
-  });
-
-  const overlayAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: opacity.value,
-    };
-  });
-
   const handleClose = () => {
     if (dismissable) {
       if (enableHaptics) {
@@ -103,42 +46,18 @@ export default function AnimatedModal({
     }
   };
 
-  // Pan gesture for swipe to dismiss
-  const panGesture = Gesture.Pan()
-    .onStart(() => {
-      context.value = { startY: translateY.value };
-    })
-    .onUpdate((event) => {
-      if (event.translationY > 0) {
-        translateY.value = context.value.startY + event.translationY;
-      }
-    })
-    .onEnd((event) => {
-      if (event.translationY > DISMISS_THRESHOLD && dismissable) {
-        translateY.value = withTiming(SCREEN_HEIGHT, { duration: 300 });
-        opacity.value = withTiming(0, { duration: 300 }, () => {
-          runOnJS(handleClose)();
-        });
-      } else {
-        translateY.value = withSpring(0, {
-          damping: 30,
-          stiffness: 300,
-        });
-      }
-    });
-
   return (
     <Modal
       visible={visible}
       transparent
-      animationType="none"
+      animationType={animationType}
       statusBarTranslucent
       onRequestClose={handleClose}
     >
       <View style={styles.container}>
         {/* Overlay */}
         <TouchableWithoutFeedback onPress={handleClose}>
-          <Animated.View style={[styles.overlay, overlayAnimatedStyle]} />
+          <View style={styles.overlay} />
         </TouchableWithoutFeedback>
 
         {/* Modal Content */}
@@ -146,16 +65,14 @@ export default function AnimatedModal({
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.modalContainer}
         >
-          <GestureDetector gesture={enableGestureDismiss ? panGesture : Gesture.Pan()}>
-            <Animated.View style={[styles.modal, modalAnimatedStyle]}>
-              {/* Drag Handle */}
-              {enableGestureDismiss && (
-                <View style={styles.dragHandle} />
-              )}
+          <View style={styles.modal}>
+            {/* Drag Handle */}
+            {enableGestureDismiss && (
+              <View style={styles.dragHandle} />
+            )}
 
-              {children}
-            </Animated.View>
-          </GestureDetector>
+            {children}
+          </View>
         </KeyboardAvoidingView>
       </View>
     </Modal>

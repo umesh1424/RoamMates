@@ -1,17 +1,11 @@
 /**
  * Confirmation Dialog Component
  *
- * Dialogs for confirming destructive or important actions
+ * Dialogs for confirming destructive or important actions (simplified without reanimated)
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, Alert, Platform } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-  withTiming,
-} from 'react-native-reanimated';
 import { AnimatedModal } from '../animated';
 import { AnimatedButton } from '../animated';
 
@@ -41,24 +35,6 @@ export function ConfirmationDialog({
   variant = 'danger',
   icon,
 }: ConfirmationDialogProps) {
-  const scale = useSharedValue(0.8);
-  const opacity = useSharedValue(0);
-
-  useEffect(() => {
-    if (visible) {
-      scale.value = withSpring(1, { damping: 15, stiffness: 200 });
-      opacity.value = withTiming(1, { duration: 200 });
-    } else {
-      scale.value = 0.8;
-      opacity.value = 0;
-    }
-  }, [visible]);
-
-  const contentStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
-  }));
-
   return (
     <AnimatedModal
       visible={visible}
@@ -67,7 +43,7 @@ export function ConfirmationDialog({
       enableGestureDismiss={false}
       animationType="fade"
     >
-      <Animated.View style={[styles.dialogContent, contentStyle]}>
+      <View style={styles.dialogContent}>
         {icon && <Text style={styles.dialogIcon}>{icon}</Text>}
         <Text style={styles.dialogTitle}>{title}</Text>
         <Text style={styles.dialogMessage}>{message}</Text>
@@ -91,7 +67,7 @@ export function ConfirmationDialog({
             ]}
           />
         </View>
-      </Animated.View>
+      </View>
     </AnimatedModal>
   );
 }
