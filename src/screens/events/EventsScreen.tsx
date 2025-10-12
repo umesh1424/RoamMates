@@ -123,13 +123,27 @@ export default function EventsScreen() {
 
     // Filter by search query
     if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(event =>
-        event.title.toLowerCase().includes(query) ||
-        event.description.toLowerCase().includes(query) ||
-        event.location.toLowerCase().includes(query) ||
-        event.vibes.some(vibe => vibe.toLowerCase().includes(query))
-      );
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(event => {
+        // Check title
+        const titleMatch = event.title?.toLowerCase().includes(query) || false;
+
+        // Check description
+        const descMatch = event.description?.toLowerCase().includes(query) || false;
+
+        // Check location
+        const locationMatch = event.location?.toLowerCase().includes(query) || false;
+
+        // Check vibes
+        const vibesMatch = event.vibes?.some(vibe =>
+          vibe?.toLowerCase().includes(query)
+        ) || false;
+
+        // Check host name
+        const hostMatch = event.host?.name?.toLowerCase().includes(query) || false;
+
+        return titleMatch || descMatch || locationMatch || vibesMatch || hostMatch;
+      });
     }
 
     setFilteredEvents(filtered);
