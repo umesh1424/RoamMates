@@ -17,6 +17,7 @@ import SafetyTipsScreen from '../screens/SafetyTipsScreen';
 import ReportHistoryScreen from '../screens/ReportHistoryScreen';
 import BonvoyHistoryScreen from '../screens/BonvoyHistoryScreen';
 import MyBookingsScreen from '../screens/MyBookingsScreen';
+import DeveloperSettingsScreen from '../screens/DeveloperSettingsScreen';
 
 // Components
 import AppHeader from '../components/AppHeader';
@@ -132,6 +133,13 @@ export default function ProfileStack() {
         component={MyBookingsScreen}
         options={{
           title: 'My Bookings',
+        }}
+      />
+      <Stack.Screen
+        name={SCREEN_NAMES.DEVELOPER_SETTINGS}
+        component={DeveloperSettingsScreen}
+        options={{
+          title: 'Developer Settings',
         }}
       />
     </Stack.Navigator>

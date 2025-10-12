@@ -45,6 +45,7 @@ export const SCREEN_NAMES = {
   REPORT_HISTORY: 'ReportHistory',
   BONVOY_HISTORY: 'BonvoyHistory',
   MY_BOOKINGS: 'MyBookings',
+  DEVELOPER_SETTINGS: 'DeveloperSettings',
 
   // Onboarding (already exists)
   ONBOARDING: 'Onboarding',
@@ -111,6 +112,7 @@ export type ProfileStackParamList = {
   [SCREEN_NAMES.REPORT_HISTORY]: undefined;
   [SCREEN_NAMES.BONVOY_HISTORY]: undefined;
   [SCREEN_NAMES.MY_BOOKINGS]: undefined;
+  [SCREEN_NAMES.DEVELOPER_SETTINGS]: undefined;
 };
 
 // =============================================================================

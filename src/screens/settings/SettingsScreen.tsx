@@ -332,10 +332,19 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
               <Text style={styles.rowValue}>1.0.0</Text>
             </View>
 
-            <View style={[styles.row, styles.rowNoBorder]}>
+            <View style={styles.row}>
               <Text style={styles.rowIcon}>🎓</Text>
               <Text style={styles.rowLabel}>VT CodeFest 2025</Text>
             </View>
+
+            <TouchableOpacity
+              style={[styles.row, styles.rowNoBorder]}
+              onPress={() => navigation.navigate('DeveloperSettings')}
+            >
+              <Text style={styles.rowIcon}>🛠️</Text>
+              <Text style={styles.rowLabel}>Developer Settings</Text>
+              <Text style={styles.rowArrow}>›</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
