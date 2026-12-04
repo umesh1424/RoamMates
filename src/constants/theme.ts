@@ -1,5 +1,5 @@
 /**
- * Marriott Connect - Theme Constants
+ * RoamMates - Theme Constants
  *
  * Centralized theme configuration including colors, typography, spacing,
  * and vibe tags for the application.
@@ -10,18 +10,12 @@
 // =============================================================================
 
 export const COLORS = {
-  // Primary Brand Colors - Marriott Bonvoy Burgundy
-  primary: '#8B1538',
-  primaryDark: '#6B1028',
-  primaryLight: '#A8325A',
+  primary: '#12645B',
+  primaryDark: '#0D4943',
+  primaryLight: '#248477',
 
-  // Secondary Brand Color - Marriott Gold
+  // Secondary brand color
   secondary: '#B8935C',
-
-  // Marriott Brand Colors
-  marriottBurgundy: '#8B1538',
-  marriottGold: '#B8935C',
-  marriottRed: '#D32F2F',
 
   // Accent Colors - Gold tones
   accent: '#B8935C',
@@ -196,7 +190,7 @@ export const VIBE_TAGS = [
     id: 'adventure',
     label: 'Adventure',
     icon: '⛰️',
-    color: COLORS.marriottGold,
+    color: COLORS.accent,
   },
   {
     id: 'nightlife',
@@ -268,7 +262,7 @@ export type VibeTagId = VibeTag['id'];
 // =============================================================================
 
 export const APP_CONFIG = {
-  name: 'Marriott Voyage',
+  name: 'RoamMates',
   version: '1.0.0',
 
   // Map Configuration

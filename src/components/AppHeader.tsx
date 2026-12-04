@@ -11,7 +11,7 @@ export default function AppHeader({ title, showLogo = true }: AppHeaderProps) {
   return (
     <View style={styles.container}>
       {showLogo ? (
-        <Text style={styles.logo}>Marriott Connect</Text>
+        <Text style={styles.logo}>RoamMates</Text>
       ) : (
         <Text style={styles.title}>{title}</Text>
       )}

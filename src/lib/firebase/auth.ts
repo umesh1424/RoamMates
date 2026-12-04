@@ -1,7 +1,7 @@
 /**
  * Firebase Authentication Service
  *
- * Handles anonymous authentication for Marriott Connect.
+ * Handles anonymous authentication for RoamMates.
  * Users sign in anonymously on first launch, then create their profile.
  */
 

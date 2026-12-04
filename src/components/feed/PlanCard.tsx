@@ -30,7 +30,6 @@ function PlanCard({
     attendees,
     attendeeAvatars,
     imageUrl,
-    bonvoyPoints,
     isSponsored,
     vibes,
     matchingVibes,
@@ -193,12 +192,6 @@ function PlanCard({
           </ScrollView>
         )}
 
-        {/* Bonvoy Points Badge */}
-        {bonvoyPoints > 0 && (
-          <View style={styles.bonvoyBadge}>
-            <Text style={styles.bonvoyText}>⚡ Earn {bonvoyPoints} Bonvoy Points</Text>
-          </View>
-        )}
 
         {/* Actions */}
         <View style={styles.actions}>
@@ -362,21 +355,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary + '15',
     borderColor: COLORS.primary,
     borderWidth: 1.5,
-  },
-  bonvoyBadge: {
-    backgroundColor: '#10B981' + '15',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#10B981',
-  },
-  bonvoyText: {
-    color: '#10B981',
-    fontSize: 13,
-    fontWeight: '600',
-    textAlign: 'center',
   },
   actions: {
     flexDirection: 'row',

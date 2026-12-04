@@ -1,6 +1,21 @@
-# Marriott Voyage - Demo Walkthrough Guide
+# RoamMates - Demo Walkthrough Guide
 
 Step-by-step visual guide for the hackathon demo presentation.
+
+---
+
+## 60-second portfolio demo
+
+Use two fresh app installs or two devices pointed at the same development Firebase project. Enable Anonymous Authentication and configure Firestore using the [Firebase setup guide](FIREBASE_SETUP_GUIDE.md). Prepare one upcoming hotel-hosted event for the fictional Tagus Lantern Hotel in Lisbon (hotel ID: hotel_lisbon).
+
+| Time | Show on screen | What to say |
+| --- | --- | --- |
+| 0:00–0:15 | Alex and Sam select Tagus Lantern Hotel and share at least three interests. Show the hotel screen on one device while the other completes onboarding. | “RoamMates helps solo travelers meet people staying at the same hotel.” |
+| 0:15–0:30 | Open Alex’s Feed and show Sam’s match card. | “The feed surfaces guests with overlapping interests.” |
+| 0:30–0:45 | Open Events, choose Hotel-hosted, open the Lisbon event, and tap RSVP. Reopen the event and confirm that Cancel RSVP appears. | “Guests can find activities and RSVP to make a plan.” |
+| 0:45–1:00 | Tap Message on Sam’s card. Send “Meet in the lobby?” from Alex, then show Sam receive it and reply. | “Once they’ve found someone to meet, guests can work out the details in chat.” |
+
+Before recording, save both profiles, refresh the Feed, verify the RSVP survives reopening, and exchange messages in both directions. Use fictional traveler names and keep Firebase configuration and console screens out of the recording.
 
 ---
 
@@ -63,7 +78,7 @@ Navigate through these screens to pre-load data:
 ```
 ┌─────────────────────────────┐
 │  👩‍🦰 Sarah Chen             │
-│  📍 Marriott Lisbon         │
+│  📍 Tagus Lantern Hotel         │
 │  ✨ Gold Verified           │
 │                             │
 │  Age: 23                    │
@@ -151,7 +166,7 @@ Navigate through these screens to pre-load data:
 ```
 
 **What to Say**:
-> "Sarah opens Marriott Voyage. Immediately, she sees 12 other travelers staying at her hotel RIGHT NOW. Mike posted 2 hours ago: 'Who wants to join the Tapas Tour tonight?' Already 12 people going."
+> "Sarah opens RoamMates. Immediately, she sees 12 other travelers staying at her hotel RIGHT NOW. Mike posted 2 hours ago: 'Who wants to join the Tapas Tour tonight?' Already 12 people going."
 
 **What to Do**:
 1. Tap Feed tab
@@ -172,7 +187,7 @@ Navigate through these screens to pre-load data:
 ┌─────────────────────────────┐
 │  ← Back                     │
 │  👨 Mike Rodriguez          │
-│  📍 Marriott Barcelona      │
+│  📍 Cobalt Courtyard Hotel      │
 │  ⭐ Silver Verified         │
 │                             │
 │  Age: 25                    │
@@ -421,7 +436,7 @@ Navigate through these screens to pre-load data:
 │                             │
 │  [Map View]                 │
 │  ┌─────────────────────┐   │
-│  │   📍Marriott Hotel  │   │
+│  │   📍Hotel Hotel  │   │
 │  │        │            │   │
 │  │        │ 🚶 15 min  │   │
 │  │        ↓            │   │
@@ -482,7 +497,7 @@ Navigate through these screens to pre-load data:
 │  • Block users instantly    │
 │  • Review all travelers     │
 │  • 48-hour chat expiration  │
-│  • Marriott-backed trust    │
+│  • Hotel-backed trust    │
 │                             │
 │  [Report a Problem]         │
 │  [Safety Guidelines]        │
@@ -497,7 +512,7 @@ Navigate through these screens to pre-load data:
 2. Point to Silver requirements
 3. Point to Gold requirements
 4. Show safety features list
-5. Emphasize "Marriott-backed trust"
+5. Emphasize "Hotel-backed trust"
 
 **Timing**: 50 seconds
 
@@ -526,7 +541,7 @@ Navigate through these screens to pre-load data:
 │                                      │
 │  Integrations                        │
 │  • Mapbox (maps & location)          │
-│  • Marriott API (bookings)           │
+│  • Hotel API (bookings)           │
 │  • Stripe Identity (verification)    │
 │                                      │
 │  Matching Algorithm                  │
@@ -575,17 +590,14 @@ Navigate through these screens to pre-load data:
 │  Market Opportunity                  │
 │  • $180B solo travel market          │
 │  • 70% Gen-Z/Millennials             │
-│  • 180M Marriott Bonvoy members      │
 │                                      │
 │  Strategic Partnership               │
-│  • Marriott Bonvoy integration       │
 │  • $10B millennial investment        │
 │  • Pilot: Q2 2025                    │
 └──────────────────────────────────────┘
 ```
 
 **What to Say**:
-> "15% commission on hotel bookings. 20% on tours and activities. Conservative projection: $330,000 Year 1 with just 5-10 hotels. But here's the real opportunity: 70% of solo travelers are Gen-Z. Marriott invested $10 billion in millennial-focused renovations. We're giving them the social layer to capture that market. Marriott Bonvoy has 180 million members - that's our potential user base on day one."
 
 **Timing**: 60 seconds
 
@@ -599,7 +611,7 @@ Navigate through these screens to pre-load data:
 ```
 ┌─────────────────────────────┐
 │  👩‍🦰 Sarah Chen             │
-│  📍 Marriott Lisbon         │
+│  📍 Tagus Lantern Hotel         │
 │  ✨ Gold Verified           │
 │                             │
 │  Friends: 8 (+3 new!)       │
@@ -634,7 +646,7 @@ Navigate through these screens to pre-load data:
 **Location**: Face judges, put phone down
 
 **What You'll Say**:
-> "Solo travel doesn't have to mean lonely travel. We're building the future of social travel. Where every trip is an opportunity to make real connections. Where hotels aren't just places to sleep - they're launching pads for adventure. Pilot launch: Q2 2025. 5-10 Marriott properties. Partnership discussions already underway. Marriott Voyage. From solo to social, instantly. Questions?"
+> "Solo travel doesn't have to mean lonely travel. We're building the future of social travel. Where every trip is an opportunity to make real connections. Where hotels aren't just places to sleep - they're launching pads for adventure. Pilot launch: Q2 2025. 5-10 Hotel properties. Partnership discussions already underway. RoamMates. From solo to social, instantly. Questions?"
 
 **What to Do**:
 1. Put phone down confidently

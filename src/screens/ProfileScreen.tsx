@@ -4,7 +4,6 @@
  * Comprehensive user profile with:
  * - Header with avatar and edit button
  * - Stats (friends, events, points)
- * - Marriott Bonvoy card
  * - Vibe tags
  * - Activity sections
  * - Settings
@@ -27,7 +26,6 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../contexts/ToastContext';
 import Avatar from '../components/Avatar';
 import Chip from '../components/Chip';
-import BonvoyCard from '../components/BonvoyCard';
 import { getUserProfile } from '../lib/firebase/users';
 import type { UserPublic } from '../lib/types';
 
@@ -157,24 +155,8 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
               <Text style={styles.statValue}>{profile.totalPlans || 0}</Text>
               <Text style={styles.statLabel}>Events</Text>
             </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>{profile.bonvoyPoints || 0}</Text>
-              <Text style={styles.statLabel}>Points</Text>
-            </View>
           </View>
 
-          {/* Marriott Bonvoy Card */}
-          <View style={styles.section}>
-            <BonvoyCard
-              memberName={profile.displayName}
-              memberNumber={profile.marriottBonvoyNumber || '123456789'}
-              tierLevel="Gold Elite"
-              points={profile.bonvoyPoints || 0}
-              nightsStayed={12}
-              onViewAccount={() => showInfo('Bonvoy account view coming soon!')}
-            />
-          </View>
 
           {/* Vibe Tags */}
           <View style={styles.section}>

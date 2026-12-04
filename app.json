@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "Marriott Connect",
-    "slug": "marriott-connect",
+    "name": "RoamMates",
+    "slug": "roammates",
+    "scheme": "roammates",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,27 +10,27 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#6B4EFF"
+      "backgroundColor": "#12645B"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.marriott.connect",
+      "bundleIdentifier": "com.roammates.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Marriott Connect needs your location to show nearby events and connect you with travelers at your hotel.",
-        "NSLocationAlwaysUsageDescription": "Marriott Connect needs your location to show nearby events and connect you with travelers at your hotel.",
-        "NSCameraUsageDescription": "Marriott Connect needs access to your camera to take profile photos and share moments.",
-        "NSPhotoLibraryUsageDescription": "Marriott Connect needs access to your photos to set your profile picture and share moments.",
-        "NSPhotoLibraryAddUsageDescription": "Marriott Connect needs permission to save photos to your library."
+        "NSLocationWhenInUseUsageDescription": "RoamMates needs your location to show nearby events and connect you with travelers at your hotel.",
+        "NSLocationAlwaysUsageDescription": "RoamMates needs your location to show nearby events and connect you with travelers at your hotel.",
+        "NSCameraUsageDescription": "RoamMates needs access to your camera to take profile photos and share moments.",
+        "NSPhotoLibraryUsageDescription": "RoamMates needs access to your photos to set your profile picture and share moments.",
+        "NSPhotoLibraryAddUsageDescription": "RoamMates needs permission to save photos to your library."
       }
     },
     "android": {
-      "package": "com.marriott.connect",
+      "package": "com.roammates.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#6B4EFF"
+        "backgroundColor": "#12645B"
       },
       "permissions": [
         "ACCESS_COARSE_LOCATION",
@@ -48,14 +49,14 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow Marriott Connect to use your location to show nearby events and connect you with travelers at your hotel."
+          "locationAlwaysAndWhenInUsePermission": "Allow RoamMates to use your location to show nearby events and connect you with travelers at your hotel."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Marriott Connect needs access to your photos to set your profile picture and share moments.",
-          "cameraPermission": "Marriott Connect needs access to your camera to take profile photos and share moments."
+          "photosPermission": "RoamMates needs access to your photos to set your profile picture and share moments.",
+          "cameraPermission": "RoamMates needs access to your camera to take profile photos and share moments."
         }
       ]
     ],

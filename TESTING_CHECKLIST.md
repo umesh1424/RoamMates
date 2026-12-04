@@ -1,4 +1,4 @@
-# Marriott Voyage - Testing Checklist
+# RoamMates - Testing Checklist
 
 Comprehensive testing guide for all user flows, edge cases, and demo scenarios.
 
@@ -265,7 +265,7 @@ Comprehensive testing guide for all user flows, edge cases, and demo scenarios.
 - [ ] Event price shows
 - [ ] Attendee count shows (e.g., "12 going")
 - [ ] Capacity indicator shows (e.g., "12/16")
-- [ ] Event type badge shows (Marriott vs Partner)
+- [ ] Event type badge shows (Hotel vs Partner)
 - [ ] Vibe tags display
 
 ### 4.2 Event Filters
@@ -275,7 +275,7 @@ Comprehensive testing guide for all user flows, edge cases, and demo scenarios.
 - [ ] Can filter by price range
 - [ ] Can filter by date
 - [ ] Can filter by time
-- [ ] Can filter by type (Marriott/Partner)
+- [ ] Can filter by type (Hotel/Partner)
 - [ ] Apply filters updates list
 - [ ] Clear filters resets to all events
 - [ ] Filter count badge shows active filters
@@ -324,7 +324,6 @@ Comprehensive testing guide for all user flows, edge cases, and demo scenarios.
   - [ ] "Booking Confirmed!" message
   - [ ] QR code for check-in
   - [ ] Booking details
-  - [ ] Points earned (if gamification enabled)
   - [ ] "Added to group chat" message
 - [ ] "View Group Chat" button works
 - [ ] "Add to Calendar" button works (if implemented)
@@ -510,16 +509,6 @@ Comprehensive testing guide for all user flows, edge cases, and demo scenarios.
 - [ ] "Remove Friend" button (if friends)
 - [ ] Shows their recent posts
 - [ ] Shows their upcoming events
-
-### 6.4 Bonvoy Card (Points & Rewards)
-
-- [ ] "Bonvoy Card" displays on profile
-- [ ] Shows current points balance
-- [ ] Shows tier status (Silver/Gold)
-- [ ] Shows next reward milestone
-- [ ] Points update after booking
-- [ ] Points update after check-in
-- [ ] "Redeem Points" button works (if implemented)
 
 ### 6.5 Verification
 

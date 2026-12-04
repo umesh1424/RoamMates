@@ -1,5 +1,5 @@
 /**
- * Marriott Connect - TypeScript Type Definitions
+ * RoamMates - TypeScript Type Definitions
  *
  * Complete type definitions for all Firestore collections and app data structures.
  */
@@ -41,11 +41,11 @@ export interface UserPublic {
   bio?: string;
   vibes: VibeTagId[]; // Array of selected vibe tag IDs
   hometown?: string;
-  marriottBonvoyNumber?: string; // Optional loyalty number
-  bonvoyPoints: number; // Points earned through app
   joinedAt: Timestamp;
   lastActiveAt: Timestamp;
   isOnline: boolean;
+  currentHotelName?: string;
+  currentHotelCity?: string;
   currentHotelId?: string; // Reference to current hotel check-in
   currentLocation?: GeoPoint; // Current location for discovery
   totalFriends: number;
@@ -278,7 +278,6 @@ export interface Partner {
   priceRange?: '$' | '$$' | '$$$' | '$$$$';
   rating?: number; // Average rating (0-5)
   reviewCount: number;
-  bonvoyPointsReward?: number; // Points earned for booking
   hotelIds: string[]; // Hotels this partner is associated with
   isActive: boolean;
   createdAt: Timestamp;
@@ -299,7 +298,7 @@ export type FirestoreData<T> = Omit<T, 'id'>;
  */
 export type CreateUserPublic = Omit<
   UserPublic,
-  'id' | 'bonvoyPoints' | 'totalFriends' | 'totalPlans' | 'totalPosts'
+  'id' | 'totalFriends' | 'totalPlans' | 'totalPosts'
 >;
 
 export type CreateUserPrivate = Omit<UserPrivate, 'id' | 'createdAt' | 'updatedAt'>;

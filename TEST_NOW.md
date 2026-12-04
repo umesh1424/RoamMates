@@ -1,6 +1,6 @@
 # Test Your App - Quick Guide
 
-Follow these steps to test Marriott Voyage right now.
+Follow these steps to test RoamMates right now.
 
 ---
 

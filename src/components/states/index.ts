@@ -61,7 +61,6 @@ export {
 export {
   SuccessModal,
   InlineSuccess,
-  PointsEarned,
   BadgeEarned,
 } from './SuccessStates';
 

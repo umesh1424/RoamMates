@@ -227,11 +227,11 @@ export async function getMessages(
           const senderData = senderSnap.data();
           sender = {
             id: senderSnap.id,
-            name: senderData.name,
+            name: senderData.displayName || senderData.name || 'Traveler',
             bio: senderData.bio,
             vibes: senderData.vibes || [],
             profileImageUrl: senderData.profileImageUrl,
-            isVerified: senderData.isVerified,
+            isVerified: senderData.verified ?? senderData.isVerified,
             statusMessage: senderData.statusMessage,
             createdAt: senderData.createdAt,
           };
@@ -294,11 +294,11 @@ export function subscribeToMessages(
               const senderData = senderSnap.data();
               sender = {
                 id: senderSnap.id,
-                name: senderData.name,
+                name: senderData.displayName || senderData.name || 'Traveler',
                 bio: senderData.bio,
                 vibes: senderData.vibes || [],
                 profileImageUrl: senderData.profileImageUrl,
-                isVerified: senderData.isVerified,
+                isVerified: senderData.verified ?? senderData.isVerified,
                 statusMessage: senderData.statusMessage,
                 createdAt: senderData.createdAt,
               };

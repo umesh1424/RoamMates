@@ -1,15 +1,15 @@
 # Firebase Setup Guide - Automatic Index Creation
 
-This guide walks you through Option A: Automatic composite index creation for your Marriott Connect app.
+This guide walks you through Option A: Automatic composite index creation for your RoamMates app.
 
 ## Step 1: Get Your Firebase Credentials
 
 1. Go to the [Firebase Console](https://console.firebase.google.com)
-2. Create a new project or select your existing "Marriott Connect" project
+2. Create a new project or select your existing "RoamMates" project
 3. Click the ⚙️ (gear icon) → **Project Settings**
 4. Scroll down to **Your apps** section
 5. Click **Add app** → Select **Web** (</> icon)
-6. Register your app with nickname "Marriott Connect Web"
+6. Register your app with nickname "RoamMates Web"
 7. Copy the configuration values
 
 ## Step 2: Configure Environment Variables
@@ -18,9 +18,9 @@ Open your `.env` file and fill in the Firebase credentials:
 
 ```env
 FIREBASE_API_KEY=AIzaSy...
-FIREBASE_AUTH_DOMAIN=marriott-connect-xxxxx.firebaseapp.com
-FIREBASE_PROJECT_ID=marriott-connect-xxxxx
-FIREBASE_STORAGE_BUCKET=marriott-connect-xxxxx.appspot.com
+FIREBASE_AUTH_DOMAIN=roammates-xxxxx.firebaseapp.com
+FIREBASE_PROJECT_ID=roammates-xxxxx
+FIREBASE_STORAGE_BUCKET=roammates-xxxxx.appspot.com
 FIREBASE_MESSAGING_SENDER_ID=123456789
 FIREBASE_APP_ID=1:123456789:web:abcdef...
 ```
@@ -84,7 +84,7 @@ Once your app is running:
 📋 The query requires an index. You can create it here: https://console.firebase.google.com/...
 
 🌐 Click here to create the index:
-   https://console.firebase.google.com/v1/r/project/marriott-connect/firestore/indexes?create_composite=...
+   https://console.firebase.google.com/?create_composite=...
 ```
 
 3. **Click each link** that appears in your console
@@ -217,7 +217,7 @@ firebase login
 firebase init firestore
 
 # Deploy indexes
-firebase deploy --only firestore:indexes
+firebase deploy --project YOUR_FIREBASE_PROJECT_ID --only firestore:indexes
 ```
 
 This uses the `firestore.indexes.json` file in your project root.

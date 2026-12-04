@@ -1,14 +1,15 @@
-# Marriott Connect
+# RoamMates
 
-A social travel app for hotel guests to connect, share experiences, and discover local activities together.
+A social app for solo travelers staying at any hotel. Add your own hotel or select a fictional demo property, find fellow travelers with shared interests, and explore hotel-hosted events and local experiences.
 
 ## Overview
 
-Marriott Connect is a React Native mobile application built with Expo that enables hotel guests to:
+RoamMates is a React Native mobile application built with Expo that enables hotel guests to:
 - Connect with fellow travelers based on shared interests
 - Discover local experiences and activities
-- Join or create group events
-- Earn Marriott Bonvoy points through app engagement
+- RSVP to group plans and chat in real time
+
+Demo properties use shared IDs across onboarding and seed data. For a fresh demo, seed the configured development Firebase project. Existing Firebase documents are outside the rebrand and may need their hotel IDs or event categories updated before they appear with newly seeded data.
 
 ## Tech Stack
 
@@ -23,7 +24,7 @@ Marriott Connect is a React Native mobile application built with Expo that enabl
 ## Project Structure
 
 ```
-marriott-connect/
+roammates/
 ├── src/
 │   ├── screens/          # App screens/pages
 │   ├── components/       # Reusable UI components
@@ -52,12 +53,7 @@ Before you begin, ensure you have the following installed:
 
 ## Installation
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-org/marriott-connect.git
-cd marriott-connect
-```
+### 1. Open the project directory
 
 ### 2. Install Dependencies
 
@@ -193,7 +189,6 @@ or press `a` in the Expo Dev Tools terminal.
 - [ ] Real-time chat with other guests
 - [ ] Event creation and RSVP system
 - [ ] QR code check-ins
-- [ ] Marriott Bonvoy points integration
 - [ ] Push notifications
 - [ ] Maps integration for local discovery
 
@@ -308,7 +303,7 @@ npm install
 
 ## License
 
-Proprietary - Marriott Connect
+Proprietary - RoamMates
 
 ## Support
 
@@ -319,4 +314,4 @@ For issues or questions:
 
 ---
 
-Built with ❤️ by the Marriott Connect Team
+Built with ❤️ by the RoamMates Team

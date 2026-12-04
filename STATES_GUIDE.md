@@ -1,6 +1,6 @@
 # State Components Guide
 
-Complete guide to using empty states, error states, loading states, success states, and confirmation dialogs in the Marriott Voyage app.
+Complete guide to using empty states, error states, loading states, success states, and confirmation dialogs in the RoamMates app.
 
 ## Table of Contents
 

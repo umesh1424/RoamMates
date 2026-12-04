@@ -3,7 +3,6 @@
  *
  * Displays safety guidelines and resources for users
  * - Meeting safety tips
- * - Marriott safety resources
  * - Emergency contacts
  * - Travel safety guidelines
  */
@@ -104,17 +103,6 @@ const EMERGENCY_CONTACTS: EmergencyContact[] = [
   },
 ];
 
-const MARRIOTT_RESOURCES = [
-  {
-    title: 'Marriott Safety Resources',
-    url: 'https://www.marriott.com/about/safety-and-security.mi',
-  },
-  {
-    title: 'Travel Safety Tips',
-    url: 'https://www.marriott.com/about/safety-and-security.mi',
-  },
-];
-
 export default function SafetyTipsScreen({ navigation }: SafetyTipsScreenProps) {
   const handleCallEmergency = (name: string, number: string) => {
     if (number === 'Contact Front Desk') {
@@ -140,19 +128,6 @@ export default function SafetyTipsScreen({ navigation }: SafetyTipsScreenProps) 
         },
       ]
     );
-  };
-
-  const handleOpenResource = async (title: string, url: string) => {
-    try {
-      const supported = await Linking.canOpenURL(url);
-      if (supported) {
-        await Linking.openURL(url);
-      } else {
-        Alert.alert('Error', 'Unable to open this link');
-      }
-    } catch (error) {
-      Alert.alert('Error', 'Failed to open link');
-    }
   };
 
   return (
@@ -201,21 +176,6 @@ export default function SafetyTipsScreen({ navigation }: SafetyTipsScreenProps) 
               <Text style={styles.contactDescription}>{contact.description}</Text>
             </View>
             <Text style={styles.contactArrow}>📞</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {/* Marriott Resources */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Marriott Resources</Text>
-        {MARRIOTT_RESOURCES.map((resource, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.resourceCard}
-            onPress={() => handleOpenResource(resource.title, resource.url)}
-          >
-            <Text style={styles.resourceTitle}>{resource.title}</Text>
-            <Text style={styles.resourceArrow}>→</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -352,29 +312,6 @@ const styles = StyleSheet.create({
   contactArrow: {
     fontSize: 24,
     marginLeft: SPACING.sm,
-  },
-  resourceCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: COLORS.white,
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.md,
-    marginBottom: SPACING.sm,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  resourceTitle: {
-    fontSize: 15,
-    fontWeight: '500',
-    color: COLORS.primary,
-  },
-  resourceArrow: {
-    fontSize: 18,
-    color: COLORS.textSecondary,
   },
   noteBox: {
     flexDirection: 'row',

@@ -1,6 +1,6 @@
-# Marriott Voyage - App Development Progress
+# RoamMates - App Development Progress
 
-A comprehensive overview of the Marriott Voyage app development from start to finish.
+A comprehensive overview of the RoamMates app development from start to finish.
 
 **Last Updated**: 2025-10-12
 
@@ -21,7 +21,7 @@ A comprehensive overview of the Marriott Voyage app development from start to fi
 
 ## Project Overview
 
-**Marriott Voyage** is a social networking platform for Marriott hotel guests to connect, plan activities, and enhance their travel experiences.
+**RoamMates** is a social networking platform for Hotel hotel guests to connect, plan activities, and enhance their travel experiences.
 
 ### Core Concept
 Connect hotel guests with similar interests ("vibes") to create meaningful social experiences while traveling.
@@ -29,7 +29,7 @@ Connect hotel guests with similar interests ("vibes") to create meaningful socia
 ### Target Users
 - Solo travelers looking to make connections
 - Groups seeking local experiences
-- Verified Marriott guests aged 22-28
+- Verified Hotel guests aged 22-28
 - Adventure seekers and social travelers
 
 ---
@@ -182,7 +182,7 @@ Connect hotel guests with similar interests ("vibes") to create meaningful socia
 ✅ Event discovery and search
 ✅ RSVP system
 ✅ Event categories (11 types)
-✅ Marriott vs Partner events
+✅ Hotel vs Partner events
 ✅ Event details and location
 ✅ Price and capacity management
 
@@ -195,7 +195,7 @@ Connect hotel guests with similar interests ("vibes") to create meaningful socia
    - Event sharing
 
 2. **Event Types**
-   - **Marriott Events**: Official hotel activities (yoga, pool parties, wine tasting)
+   - **Hotel Events**: Official hotel activities (yoga, pool parties, wine tasting)
    - **Partner Events**: Local experiences (food tours, surfing, museum visits)
 
 3. **Event Categories**
@@ -411,7 +411,7 @@ Connect hotel guests with similar interests ("vibes") to create meaningful socia
 - [x] Event creation
 - [x] RSVP/booking system
 - [x] Event categories (11 types)
-- [x] Marriott vs Partner events
+- [x] Hotel vs Partner events
 - [x] Event search and filters
 - [x] Price and capacity management
 - [x] Event details page
@@ -455,7 +455,7 @@ Connect hotel guests with similar interests ("vibes") to create meaningful socia
 ### Project Structure
 
 ```
-MarriotVoyage/
+roammates/
 ├── App.tsx                          # Main app entry
 ├── app.json                         # Expo configuration
 ├── tsconfig.json                    # TypeScript config
@@ -577,7 +577,7 @@ interface Event {
   title: string;
   description: string;
   hotelId: string;
-  type: 'marriott' | 'partner';
+  type: 'hotel_hosted' | 'local_experience';
   category: string;
   startTime: Date;
   endTime: Date;
@@ -589,7 +589,7 @@ interface Event {
   imageUrl: string;
   host: {
     name: string;
-    type: 'marriott' | 'partner';
+    type: 'hotel_hosted' | 'local_experience';
   };
 }
 ```
@@ -747,7 +747,6 @@ All major features are implemented and functional:
 - [ ] Tablet optimization
 - [ ] Desktop app
 - [ ] Apple Watch companion
-- [ ] Integration with Marriott Bonvoy
 
 ---
 
@@ -829,7 +828,7 @@ All major features are implemented and functional:
 
 ## Conclusion
 
-Marriott Voyage has evolved from a concept to a fully-functional social networking platform for hotel guests. The app includes:
+RoamMates has evolved from a concept to a fully-functional social networking platform for hotel guests. The app includes:
 
 - **Robust Authentication**: Secure user accounts with age verification
 - **Rich Social Features**: Friends, messaging, feed, matching

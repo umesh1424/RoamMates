@@ -1,6 +1,6 @@
 # Demo Mode Guide
 
-Complete guide to using demo mode and seed data in Marriott Voyage.
+Complete guide to using demo mode and seed data in RoamMates.
 
 ## Table of Contents
 
@@ -98,11 +98,11 @@ When demo mode is enabled:
 - **Attributes**: Name, age, gender, vibes, bio, verification level, location
 
 #### Hotels (5 total)
-- Marriott Lisbon (Portugal)
-- Marriott Barcelona (Spain)
-- Marriott Tulum (Mexico)
-- Marriott Bali (Indonesia)
-- Marriott Tokyo (Japan)
+- Tagus Lantern Hotel (Portugal)
+- Cobalt Courtyard Hotel (Spain)
+- Ceiba Tide Hotel (Mexico)
+- Fern and Reef Hotel (Indonesia)
+- Paper Crane Court Hotel (Japan)
 
 Each hotel includes:
 - Coordinates and address
@@ -110,7 +110,7 @@ Each hotel includes:
 
 #### Events (100+ total, ~20 per hotel)
 
-**Marriott Events** (Official hotel events):
+**Hotel Events** (Official hotel events):
 - Welcome Reception
 - Rooftop Yoga
 - Pool Party

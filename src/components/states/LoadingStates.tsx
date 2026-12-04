@@ -23,7 +23,7 @@ export function FullScreenLoader({ message = 'Loading...', style }: LoadingState
         <Text style={styles.logo}>🏨</Text>
       </View>
       <Text style={styles.loadingText}>{message}</Text>
-      <LoadingSpinner size={40} color="#8B1538" />
+      <LoadingSpinner size={40} color="#12645B" />
     </View>
   );
 }
@@ -34,7 +34,7 @@ export function FullScreenLoader({ message = 'Loading...', style }: LoadingState
 export function InlineLoader({ message, style }: LoadingStateProps) {
   return (
     <View style={[styles.inlineLoader, style]}>
-      <ActivityIndicator size="small" color="#8B1538" />
+      <ActivityIndicator size="small" color="#12645B" />
       {message && <Text style={styles.inlineText}>{message}</Text>}
     </View>
   );
@@ -47,7 +47,7 @@ export function LoadingOverlay({ message = 'Loading...', style }: LoadingStatePr
   return (
     <View style={[styles.loadingOverlay, style]}>
       <View style={styles.overlayContent}>
-        <LoadingSpinner size={50} color="#8B1538" />
+        <LoadingSpinner size={50} color="#12645B" />
         <Text style={styles.overlayText}>{message}</Text>
       </View>
     </View>
@@ -60,7 +60,7 @@ export function LoadingOverlay({ message = 'Loading...', style }: LoadingStatePr
 export function LoadingMoreFooter({ message = 'Loading more...', style }: LoadingStateProps) {
   return (
     <View style={[styles.loadingMoreFooter, style]}>
-      <ActivityIndicator size="small" color="#8B1538" />
+      <ActivityIndicator size="small" color="#12645B" />
       <Text style={styles.loadingMoreText}>{message}</Text>
     </View>
   );
@@ -72,7 +72,7 @@ export function LoadingMoreFooter({ message = 'Loading more...', style }: Loadin
 export function RefreshingHeader({ style }: { style?: ViewStyle }) {
   return (
     <View style={[styles.refreshingHeader, style]}>
-      <ActivityIndicator size="small" color="#8B1538" />
+      <ActivityIndicator size="small" color="#12645B" />
       <Text style={styles.refreshingText}>Refreshing...</Text>
     </View>
   );
@@ -121,7 +121,7 @@ export function ProcessingLoader({ message = 'Processing...', style }: LoadingSt
   return (
     <View style={[styles.processingLoader, style]}>
       <View style={styles.processingContent}>
-        <LoadingSpinner size={40} color="#8B1538" />
+        <LoadingSpinner size={40} color="#12645B" />
         <Text style={styles.processingText}>{message}</Text>
         <Text style={styles.processingSubtext}>This may take a moment</Text>
       </View>
@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
   },
   uploadingPercent: {
     fontSize: 14,
-    color: '#8B1538',
+    color: '#12645B',
     fontWeight: '600',
   },
   progressBar: {
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#8B1538',
+    backgroundColor: '#12645B',
     borderRadius: 4,
   },
   // Processing Loader

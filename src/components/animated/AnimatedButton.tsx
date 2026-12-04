@@ -67,7 +67,7 @@ export default function AnimatedButton({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === 'primary' ? '#fff' : '#8B1538'}
+          color={variant === 'primary' ? '#fff' : '#12645B'}
           size={size === 'small' ? 'small' : 'small'}
         />
       ) : (
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   },
   // Variants
   button_primary: {
-    backgroundColor: '#8B1538',
+    backgroundColor: '#12645B',
   },
   button_secondary: {
     backgroundColor: '#D4BC94',
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   button_outline: {
     backgroundColor: 'transparent',
     borderWidth: 2,
-    borderColor: '#8B1538',
+    borderColor: '#12645B',
   },
   button_ghost: {
     backgroundColor: 'transparent',
@@ -137,13 +137,13 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   text_secondary: {
-    color: '#8B1538',
+    color: '#12645B',
   },
   text_outline: {
-    color: '#8B1538',
+    color: '#12645B',
   },
   text_ghost: {
-    color: '#8B1538',
+    color: '#12645B',
   },
   text_small: {
     fontSize: 14,

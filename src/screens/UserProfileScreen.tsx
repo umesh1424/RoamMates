@@ -26,10 +26,6 @@ export default function UserProfileScreen({ route }: UserProfileScreenProps) {
             <Text style={styles.statValue}>48</Text>
             <Text style={styles.statLabel}>Friends</Text>
           </View>
-          <View style={styles.stat}>
-            <Text style={styles.statValue}>2,450</Text>
-            <Text style={styles.statLabel}>Bonvoy</Text>
-          </View>
         </View>
 
         <View style={styles.section}>

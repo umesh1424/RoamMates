@@ -1,7 +1,7 @@
 /**
  * Firebase Configuration and Initialization
  *
- * This file initializes Firebase services for the Marriott Connect app:
+ * This file initializes Firebase services for the RoamMates app:
  * - Firebase App
  * - Authentication
  * - Cloud Firestore (with offline persistence)

@@ -6,8 +6,8 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const DEMO_MODE_KEY = '@marriott_connect_demo_mode';
-export const DEMO_DATA_SEEDED_KEY = '@marriott_connect_demo_seeded';
+export const DEMO_MODE_KEY = '@roammates_demo_mode';
+export const DEMO_DATA_SEEDED_KEY = '@roammates_demo_seeded';
 
 /**
  * Demo mode configuration

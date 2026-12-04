@@ -1,4 +1,4 @@
-# Marriott Connect - Quick Start
+# RoamMates - Quick Start
 
 Get your app running in 5 minutes!
 
@@ -75,14 +75,14 @@ npm start
 
 ### ✅ App Configuration
 - `app.json` - Expo configuration with all permissions
-- `/src/constants/theme.ts` - Marriott brand colors and 12 vibe tags
+- `/src/constants/theme.ts` - RoamMates colors and 12 vibe tags
 
 ---
 
 ## File Structure
 
 ```
-marriott-connect/
+roammates/
 ├── src/
 │   ├── lib/
 │   │   ├── firebase/
@@ -133,7 +133,6 @@ The foundation is ready for:
 - 📍 Location-based discovery
 - 🏨 Hotel check-ins
 - 🎯 Vibe-based matching
-- 🌟 Marriott Bonvoy points
 
 ---
 
@@ -177,9 +176,9 @@ Your app includes these vibe categories:
 
 ## Brand Colors
 
-- **Primary Purple**: `#6B4EFF` (Marriott Connect brand)
-- **Marriott Burgundy**: `#8B1A3A`
-- **Marriott Gold**: `#B8935C`
+- **Primary Purple**: `#6B4EFF` (RoamMates brand)
+- **Hotel Burgundy**: `#8B1A3A`
+- **Hotel Gold**: `#B8935C`
 - **Accent Pink**: `#FF6B9D`
 
 ---

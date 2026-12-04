@@ -28,6 +28,7 @@ import {
   FeedItem,
   FeedFilters,
 } from '../lib/firebase/feed';
+import { setGoing, subscribeToGoingPlans } from '../lib/firebase/rsvps';
 import { sendFriendRequest } from '../lib/firebase/friends';
 import { createPost, deletePost } from '../lib/firebase/posts';
 import type { VibeTagId } from '../lib/types';
@@ -53,6 +54,15 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
   const [sendingRequests, setSendingRequests] = useState<Set<string>>(new Set());
   const [rsvpingPlans, setRsvpingPlans] = useState<Set<string>>(new Set());
 
+  const [goingPlans, setGoingPlans] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!user) return;
+    return subscribeToGoingPlans(user.uid, setGoingPlans, error =>
+      console.error('Could not load RSVPs:', error)
+    );
+  }, [user]);
+
   // Post creation state
   const [showCreatePostModal, setShowCreatePostModal] = useState(false);
 
@@ -70,17 +80,13 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
         const profile = await getUserProfile(user.uid);
 
         if (profile?.currentHotelId) {
-          // Import hotel data to get hotel details
           const { HOTELS } = await import('../lib/data/seedData');
           const hotel = HOTELS.find(h => h.id === profile.currentHotelId);
-
-          if (hotel) {
-            setUserHotel({
-              id: hotel.id,
-              name: hotel.name,
-              city: hotel.city,
-            });
-          }
+          setUserHotel({
+            id: profile.currentHotelId,
+            name: profile.currentHotelName || hotel?.name || 'Your hotel',
+            city: profile.currentHotelCity || hotel?.city || '',
+          });
         }
       } catch (error) {
         console.error('Error loading user hotel:', error);
@@ -192,8 +198,7 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
         const userItem = feedItems.find(item => item.type === 'person' && item.user.id === userId);
         const otherUserName = userItem && userItem.type === 'person' ? userItem.user.name : 'User';
 
-        // @ts-ignore - Navigation will be added
-        navigation.navigate('Chat', {
+        navigation.navigate(SCREEN_NAMES.CHAT, {
           chatId,
           otherUserId: userId,
           otherUserName,
@@ -206,13 +211,25 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
     [user, feedItems, navigation, showError]
   );
 
-  // Handle RSVP
   const handleRSVP = useCallback(
-    (planId: string) => {
-      showInfo('RSVP feature coming soon!');
-      // TODO: Implement RSVP functionality
+    async (planId: string) => {
+      if (!user || rsvpingPlans.has(planId)) return;
+      const going = !goingPlans.has(planId);
+      setRsvpingPlans(previous => new Set(previous).add(planId));
+      try {
+        await setGoing(planId, user.uid, going, user.displayName || 'Traveler');
+        showSuccess(going ? 'RSVP confirmed' : 'RSVP cancelled');
+      } catch {
+        showError('Could not update your RSVP');
+      } finally {
+        setRsvpingPlans(previous => {
+          const next = new Set(previous);
+          next.delete(planId);
+          return next;
+        });
+      }
     },
-    [showInfo]
+    [user, goingPlans, rsvpingPlans, showSuccess, showError]
   );
 
   // Handle view person profile
@@ -226,10 +243,9 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
   // Handle view plan details
   const handleViewPlanDetails = useCallback(
     (planId: string) => {
-      showInfo('Plan details coming soon!');
-      // TODO: navigation.navigate('PlanDetails', { planId });
+      navigation.navigate(SCREEN_NAMES.PLAN_DETAILS, { planId });
     },
-    [showInfo]
+    [navigation]
   );
 
   // Apply filters
@@ -327,6 +343,7 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
               item={item}
               onPress={() => handleViewPlanDetails(item.id)}
               onRSVP={() => handleRSVP(item.id)}
+              isRSVPed={goingPlans.has(item.id)}
               rsvping={rsvpingPlans.has(item.id)}
             />
           );
@@ -354,6 +371,7 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
       user,
       sendingRequests,
       rsvpingPlans,
+      goingPlans,
       handleViewProfile,
       handleAddFriend,
       handleMessage,
@@ -418,9 +436,9 @@ export default function FeedScreen({ navigation }: FeedScreenProps) {
       {/* Header */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.logo}>Marriott Connect</Text>
+          <Text style={styles.logo}>RoamMates</Text>
           <Text style={styles.hotelName}>
-            📍 {userHotel ? `${userHotel.name}, ${userHotel.city}` : 'Select a hotel'}
+            📍 {userHotel ? [userHotel.name, userHotel.city].filter(Boolean).join(', ') : 'Select a hotel'}
           </Text>
         </View>
 

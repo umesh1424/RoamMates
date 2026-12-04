@@ -21,10 +21,10 @@ interface Event {
   currentRSVPs: number;
   vibes: string[];
   imageUrl?: string;
-  type: 'marriott' | 'partner';
+  type: 'hotel_hosted' | 'local_experience';
   host: {
     name: string;
-    type: 'marriott' | 'partner';
+    type: 'hotel_hosted' | 'local_experience';
   };
 }
 
@@ -126,9 +126,9 @@ export default function EventCard({ event }: EventCardProps) {
       {/* Event Image/Icon */}
       <View style={styles.imageContainer}>
         <Text style={styles.imageEmoji}>{event.imageUrl || '🎉'}</Text>
-        {event.type === 'marriott' && (
-          <View style={styles.marriottBadge}>
-            <Text style={styles.badgeText}>Marriott</Text>
+        {event.type === 'hotel_hosted' && (
+          <View style={styles.hotelBadge}>
+            <Text style={styles.badgeText}>Hotel-hosted</Text>
           </View>
         )}
         {isSoldOut && (
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
   imageEmoji: {
     fontSize: 48,
   },
-  marriottBadge: {
+  hotelBadge: {
     position: 'absolute',
     top: 12,
     left: 12,

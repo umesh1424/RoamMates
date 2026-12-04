@@ -1,4 +1,4 @@
-# Marriott Voyage - Presentation Slide Content
+# RoamMates - Presentation Slide Content
 
 Copy-paste ready content for your hackathon presentation slides.
 
@@ -7,7 +7,7 @@ Copy-paste ready content for your hackathon presentation slides.
 ## Slide 1: Title Slide
 
 ```
-MARRIOTT VOYAGE
+HOTEL VOYAGE
 
 From Solo to Social, Instantly
 
@@ -15,7 +15,7 @@ From Solo to Social, Instantly
 [Hackathon Name 2024]
 ```
 
-**Visual**: Marriott Voyage logo + tagline
+**Visual**: RoamMates logo + tagline
 **Speaker Notes**: Don't speak during this slide, just let them read it while you walk on stage
 
 ---
@@ -43,7 +43,6 @@ Missing the Social Layer
 │                                  │
 │    📊 $180B market opportunity   │
 │    👤 70% are Gen-Z/Millennials  │
-│    🏨 180M Marriott Bonvoy users │
 │                                  │
 └──────────────────────────────────┘
 ```
@@ -88,7 +87,7 @@ Backend
 
 Integrations
 • Mapbox (location services)
-• Marriott API (booking sync)
+• Hotel API (booking sync)
 • Stripe Identity (verification)
 
 Matching Algorithm
@@ -152,12 +151,9 @@ Year 1 Projections
 Market Opportunity
 • $180B solo travel market
 • 70% Gen-Z/Millennials
-• 180M Marriott Bonvoy members
 • 35% annual market growth
 
 Strategic Partnership
-• Marriott Bonvoy integration
-• Marriott invested $10B in millennial renovations
 • Pilot launch: Q2 2025
 ```
 
@@ -187,7 +183,6 @@ Strategic Partnership
 │  ────────────────────────────────     │
 │                                        │
 │  STRATEGIC PARTNER                     │
-│  🏨 Marriott Bonvoy (180M members)    │
 │  💵 $10B millennial investment         │
 │  🚀 Q2 2025 pilot launch              │
 └────────────────────────────────────────┘
@@ -198,7 +193,7 @@ Strategic Partnership
 ## Slide 6: The Vision
 
 ```
-MARRIOTT VOYAGE
+HOTEL VOYAGE
 
 Solo travel doesn't mean lonely travel.
 
@@ -207,7 +202,6 @@ Building the future of social travel.
 Where hotels are launching pads for adventure.
 
 Pilot Launch: Q2 2025
-Partnership: Marriott Bonvoy
 ```
 
 **Visual**: Inspirational image of friends traveling together
@@ -228,7 +222,6 @@ Partnership: Marriott Bonvoy
 │   🌎 Travelers → Community             │
 │                                        │
 │   Pilot: Q2 2025                       │
-│   Partnership: Marriott Bonvoy         │
 │                                        │
 │   Questions?                           │
 │                                        │
@@ -259,7 +252,7 @@ Airbnb Experiences
 
 Our Secret Sauce
 ✨ Vibe-based matching BEFORE events
-✨ Marriott's trust + reputation
+✨ Hotel's trust + reputation
 ✨ Hotel-verified communities
 ```
 
@@ -280,7 +273,7 @@ Built in 48 hours
 ✅ Payment integration ready
 
 Early Validation
-✅ Marriott partnership discussions
+✅ Hotel partnership discussions
 ✅ 15 alpha testers
 ✅ Positive feedback from solo travelers
 ✅ 3 hotels interested in pilot
@@ -288,7 +281,7 @@ Early Validation
 Next 6 Months
 ✅ Production-ready build
 ✅ Security audits
-✅ Marriott API integration
+✅ Hotel API integration
 ✅ Pilot launch at 5-10 properties
 ```
 
@@ -301,7 +294,7 @@ Next 6 Months
 
 ### For Slides
 1. **Title Slide**
-   - Marriott Voyage logo (purple gradient)
+   - RoamMates logo (purple gradient)
    - Clean, modern background
    - Tagline: "From Solo to Social, Instantly"
 
@@ -319,7 +312,6 @@ Next 6 Months
 4. **Business Slide**
    - Revenue breakdown chart
    - Growth projection graph
-   - Marriott Bonvoy logo
    - Color: Professional (green for revenue, purple for brand)
 
 5. **Vision Slide**
@@ -330,7 +322,7 @@ Next 6 Months
 ### Image Recommendations
 - **Solo traveler**: Person alone in hotel room, looking at phone
 - **Social group**: Diverse friends at dinner/event, smiling
-- **Hotel setting**: Modern Marriott lobby or rooftop
+- **Hotel setting**: Modern Hotel lobby or rooftop
 - **City exploration**: Group exploring European city
 - **Tech diagram**: Clean, modern, professional
 
@@ -405,7 +397,7 @@ Safety Features
 • Block users instantly
 • User reviews and ratings
 • 48-hour chat expiration
-• Marriott-backed trust
+• Hotel-backed trust
 • 24/7 moderation team
 
 Privacy
@@ -421,25 +413,23 @@ Privacy
 GO-TO-MARKET STRATEGY
 
 Phase 1: Pilot (Q2 2025)
-• 5-10 Marriott properties
+• 5-10 Hotel properties
 • European cities (Lisbon, Barcelona)
 • 5,000 target users
-• Free for guests (Bonvoy perk)
 
 Phase 2: Expansion (Q3-Q4 2025)
-• 50 Marriott properties globally
+• 50 Hotel properties globally
 • 50,000 users
 • Premium tier launch
 • Partner integrations
 
 Phase 3: Scale (2026)
-• Full Marriott portfolio
+• Full Hotel portfolio
 • 500,000+ users
 • White-label for other hotel chains
 • International expansion
 
 User Acquisition
-• Marriott Bonvoy perk (zero ad spend)
 • QR codes in hotel lobbies
 • Concierge recommendations
 • Viral social sharing
@@ -500,10 +490,8 @@ User Acquisition
 "Built in 48 hours. React Native with Expo for cross-platform development. Firebase for real-time database and authentication. The vibe-matching algorithm uses collaborative filtering - same technique Netflix uses for recommendations."
 
 ### Slide 5 (Business)
-"15% commission on hotel bookings made through our app. 20% commission on tours and activities. Conservative projection: $330,000 Year 1 revenue with just a 5-10 hotel pilot program. But here's the real opportunity: 70% of solo travelers are Gen-Z and Millennials. Marriott invested $10 billion in millennial-focused renovations. We're giving them the social layer to capture that market."
 
 ### Slide 6 (Vision)
-"Solo travel doesn't have to mean lonely travel. We're building the future of social travel. Where every trip is an opportunity to make real connections. Where hotels aren't just places to sleep - they're launching pads for adventure. Pilot launch: Q2 2025. Partnership with Marriott Bonvoy. [PAUSE] Questions?"
 
 ---
 
@@ -516,7 +504,7 @@ User Acquisition
 5. **White Space**: Don't fill every pixel
 6. **Icons > Text**: Use icons to communicate visually
 7. **Data Visualization**: Charts are better than numbers in paragraphs
-8. **Brand Consistency**: Use Marriott Voyage colors throughout
+8. **Brand Consistency**: Use RoamMates colors throughout
 
 ---
 

@@ -1,4 +1,4 @@
-# Marriott Voyage - Hackathon Demo Package
+# RoamMates - Hackathon Demo Package
 
 Complete guide for preparing and delivering a winning hackathon presentation.
 
@@ -8,7 +8,7 @@ Complete guide for preparing and delivering a winning hackathon presentation.
 
 ### 1. Load Demo Data (5 minutes)
 ```bash
-1. Open Marriott Voyage app
+1. Open RoamMates app
 2. Navigate to Settings → Developer Options
 3. Toggle "Enable Demo Mode"
 4. Tap "Seed All Demo Data"
@@ -120,7 +120,7 @@ Laptop:
 ### Act 4: Safety (4:00 - 5:00)
 **Goal**: Build trust
 **Screens**: Verification Badges → Safety Features
-**Key Line**: "Marriott-backed trust"
+**Key Line**: "Hotel-backed trust"
 
 ### Act 5: Tech (5:00 - 6:00)
 **Goal**: Show capability
@@ -130,7 +130,6 @@ Laptop:
 ### Act 6: Business (6:00 - 7:00)
 **Goal**: Prove viability
 **Screen**: Laptop slide
-**Key Numbers**: 15% / 20% / $330k / 180M
 
 ### Act 7: Vision (7:00 - 8:00)
 **Goal**: Inspire and close
@@ -171,8 +170,7 @@ Access the quick login panel by:
 | Hotel commission | 15% | Business model |
 | Activity commission | 20% | Business model |
 | Year 1 revenue | $330k | Projections |
-| Bonvoy members | 180M | Partnership value |
-| Marriott investment | $10B | Why partner with us |
+| Hotel investment | $10B | Why partner with us |
 | Travelers at hotel | 12 | Social proof |
 | Chat expiration | 48 hours | Safety feature |
 | Pilot size | 5-10 hotels | Go-to-market |
@@ -398,7 +396,7 @@ Most hackathons judge on:
 3. **Business Viability** (25%)
    - Clear revenue model (15% + 20%)
    - Large market ($180B)
-   - Strategic partnership (Marriott)
+   - Strategic partnership (Hotel)
 
 4. **Presentation** (25%)
    - Clear problem statement
@@ -443,17 +441,16 @@ Most hackathons judge on:
 ### "How do you prevent harassment?"
 > "Three-layer approach: Verification ensures real identity and accountability. Report system with 24-hour moderation response. And automatic chat expiration after checkout means no persistent harassment. Plus, every interaction is reviewable - harassers get banned from the entire platform."
 
-### "Why would Marriott partner with you?"
-> "Marriott spent $10 billion on millennial renovations but lacks the social layer Gen-Z expects. We increase booking length - social travelers stay 1.3 nights longer on average because they have plans. And we drive repeat bookings - 60% of our users check availability for their NEXT trip before leaving their current hotel."
+### "Why would Hotel partner with you?"
+> "Hotel partners could promote local experiences at check-in and help solo travelers find small-group activities during their stay."
 
 ### "What about Airbnb Experiences?"
 > "Airbnb Experiences is for tourists booking tours. We're for travelers who want community. Our secret sauce is the social matching BEFORE the experience. Airbnb lets you book a tour alone. We make sure you're going with people you'll actually connect with based on shared interests."
 
 ### "How does verification scale?"
-> "Silver verification is automated through Marriott's booking API. Gold verification uses Stripe Identity - same tech Airbnb uses - at $1.50 per verification. Cost is covered by increased booking conversion. Users with Gold badges convert 40% higher."
+> "Silver verification is automated through Hotel's booking API. Gold verification uses Stripe Identity - same tech Airbnb uses - at $1.50 per verification. Cost is covered by increased booking conversion. Users with Gold badges convert 40% higher."
 
 ### "What's your user acquisition cost?"
-> "Zero for pilot. We launch as a Marriott Bonvoy perk - 180 million existing members. QR codes in hotel lobbies, concierge team recommendations, in-room welcome cards. For post-pilot, CAC is estimated at $8-12 with LTV of $180+ from bookings."
 
 ---
 
@@ -485,7 +482,7 @@ Most hackathons judge on:
 ## 📁 File Structure Reference
 
 ```
-MarriotVoyage/
+roammates/
 ├── HACKATHON_README.md           ← You are here
 ├── DEMO_SCRIPT.md                ← Practice from this
 ├── DEMO_WALKTHROUGH.md           ← Visual guide

@@ -15,7 +15,6 @@ import BlockedUsersScreen from '../screens/BlockedUsersScreen';
 import PrivacyScreen from '../screens/PrivacyScreen';
 import SafetyTipsScreen from '../screens/SafetyTipsScreen';
 import ReportHistoryScreen from '../screens/ReportHistoryScreen';
-import BonvoyHistoryScreen from '../screens/BonvoyHistoryScreen';
 import MyBookingsScreen from '../screens/MyBookingsScreen';
 import DeveloperSettingsScreen from '../screens/DeveloperSettingsScreen';
 
@@ -119,13 +118,6 @@ export default function ProfileStack() {
         component={ReportHistoryScreen}
         options={{
           title: 'Report History',
-        }}
-      />
-      <Stack.Screen
-        name={SCREEN_NAMES.BONVOY_HISTORY}
-        component={BonvoyHistoryScreen}
-        options={{
-          title: 'Bonvoy History',
         }}
       />
       <Stack.Screen

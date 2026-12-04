@@ -1,6 +1,6 @@
 # Multi-Step Onboarding Flow - Implementation Summary
 
-A beautiful 6-step onboarding experience for new users of Marriott Connect.
+A beautiful 6-step onboarding experience for new users of RoamMates.
 
 ## ✅ What Was Implemented
 
@@ -14,14 +14,13 @@ A beautiful 6-step onboarding experience for new users of Marriott Connect.
 ### 2. Six Onboarding Screens
 
 #### Screen 1: WelcomeScreen (`src/screens/onboarding/WelcomeScreen.tsx`)
-- **Purple gradient background** with Marriott branding
-- **Large logo** with "M" in circle
+- **Teal background** with RoamMates branding
+- **Large logo** with the RoamMates map pin
 - **Three value propositions**:
   - 👥 Meet fellow travelers
   - 🌍 Discover local experiences
   - 💫 Make lifelong connections
 - **"Get Started" button** to begin onboarding
-- **Footer**: "Free to join • Earn Bonvoy Points"
 
 #### Screen 2: NameScreen (`src/screens/onboarding/NameScreen.tsx`)
 - **Two text inputs**: First Name and Last Name
@@ -73,14 +72,14 @@ A beautiful 6-step onboarding experience for new users of Marriott Connect.
 #### Screen 6: HotelSelectionScreen (`src/screens/onboarding/HotelSelectionScreen.tsx`)
 - **Search bar** to filter hotels
 - **8 mock hotels**:
-  - 🇵🇹 Marriott Lisbon
-  - 🇪🇸 Marriott Barcelona
-  - 🇲🇽 Marriott Tulum
-  - 🇮🇩 Marriott Bali
-  - 🇯🇵 Marriott Tokyo
-  - 🇫🇷 Marriott Paris
-  - 🇦🇪 Marriott Dubai
-  - 🇺🇸 Marriott Times Square
+  - 🇵🇹 Tagus Lantern Hotel
+  - 🇪🇸 Cobalt Courtyard Hotel
+  - 🇲🇽 Ceiba Tide Hotel
+  - 🇮🇩 Fern and Reef Hotel
+  - 🇯🇵 Paper Crane Court Hotel
+  - 🇫🇷 Juniper Arcade Hotel
+  - 🇦🇪 Dune Lantern Hotel
+  - 🇺🇸 Hudson Kite Hotel
 - **Selectable cards** with checkmark indicator
 - **Complete Profile button** (creates Firestore documents)
 - **Loading state** while creating profile
@@ -95,7 +94,7 @@ A beautiful 6-step onboarding experience for new users of Marriott Connect.
 
 ## 🎨 Design Features
 
-### Marriott Branding
+### RoamMates Branding
 - **Primary Purple**: #6B4EFF throughout
 - **Clean, modern design** with plenty of white space
 - **Large, readable text** (32px headings)
@@ -233,7 +232,7 @@ npm start
 
 ### 3. Verify in Firestore
 
-Check [Firestore Console](https://console.firebase.google.com/project/marriotvoyage/firestore/data):
+Check [Firestore Console](https://console.firebase.google.com/):
 
 **users_public collection:**
 ```typescript
@@ -244,7 +243,6 @@ Check [Firestore Console](https://console.firebase.google.com/project/marriotvoy
   profileImageUrl: "file:///...",  // or undefined
   bio: "Exploring Barcelona! 🌴",  // or default
   vibes: ["adventure", "foodie", "culture"],
-  bonvoyPoints: 0,
   totalFriends: 0,
   totalPlans: 0,
   totalPosts: 0,
@@ -361,8 +359,8 @@ Edit `HotelSelectionScreen.tsx`:
 ```typescript
 const MOCK_HOTELS: Hotel[] = [
   {
-    id: 'marriott-london',
-    name: 'Marriott London',
+    id: 'hotel_london',
+    name: 'Thames Fern Hotel',
     city: 'London',
     country: 'UK',
     emoji: '🇬🇧',
@@ -402,7 +400,7 @@ You now have:
 - ✅ Hotel selection with search
 - ✅ Complete profile creation in Firestore
 - ✅ Seamless integration with auth system
-- ✅ Marriott brand styling throughout
+- ✅ RoamMates styling throughout
 - ✅ Professional UX with helpful tips
 
 The onboarding experience is **complete and ready to use**! 🚀

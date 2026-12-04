@@ -1572,7 +1572,7 @@ export const MOCK_PARTNERS: MockPartner[] = [
 export const MOCK_HOTELS: MockHotel[] = [
   {
     id: 'hotel_lisbon',
-    name: 'Marriott Lisbon',
+    name: 'Tagus Lantern Hotel',
     city: 'Lisbon',
     country: 'Portugal',
     address: 'Av. José Malhoa 16, 1070-159 Lisboa, Portugal',
@@ -1584,7 +1584,7 @@ export const MOCK_HOTELS: MockHotel[] = [
   },
   {
     id: 'hotel_barcelona',
-    name: 'Marriott Barcelona',
+    name: 'Cobalt Courtyard Hotel',
     city: 'Barcelona',
     country: 'Spain',
     address: 'Plaça dels Àngels, 08001 Barcelona, Spain',
@@ -1596,7 +1596,7 @@ export const MOCK_HOTELS: MockHotel[] = [
   },
   {
     id: 'hotel_tulum',
-    name: 'Marriott Tulum',
+    name: 'Ceiba Tide Hotel',
     city: 'Tulum',
     country: 'Mexico',
     address: 'Carretera Federal Tulum-Boca Paila Km 5.5, 77780 Tulum, Mexico',
@@ -1608,7 +1608,7 @@ export const MOCK_HOTELS: MockHotel[] = [
   },
   {
     id: 'hotel_bali',
-    name: 'Marriott Bali',
+    name: 'Fern and Reef Hotel',
     city: 'Bali',
     country: 'Indonesia',
     address: 'Kawasan Pariwisata, Nusa Dua, Bali 80363, Indonesia',
@@ -1620,7 +1620,7 @@ export const MOCK_HOTELS: MockHotel[] = [
   },
   {
     id: 'hotel_tokyo',
-    name: 'Marriott Tokyo',
+    name: 'Paper Crane Court Hotel',
     city: 'Tokyo',
     country: 'Japan',
     address: '4-7-36 Kitashinagawa, Shinagawa City, Tokyo 140-0001, Japan',

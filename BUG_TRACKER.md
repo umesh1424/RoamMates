@@ -1,6 +1,6 @@
-# Marriott Voyage - Bug Tracker
+# RoamMates - Bug Tracker
 
-Active bug tracking for Marriott Voyage hackathon demo.
+Active bug tracking for RoamMates hackathon demo.
 
 **Last Updated**: 2025-10-12
 

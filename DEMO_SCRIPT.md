@@ -1,4 +1,4 @@
-# Marriott Voyage - Hackathon Demo Script
+# RoamMates - Hackathon Demo Script
 
 **Duration**: 8 minutes
 **Presenter**: [Your Name]
@@ -37,7 +37,7 @@
 
 **[Open app - Sarah's profile visible]**
 
-> "This is Sarah. She's 23, traveling solo in Lisbon for the first time. She's staying at a beautiful Marriott hotel, but here's the reality..."
+> "This is Sarah. She's 23, traveling solo in Lisbon for the first time. She's staying at a beautiful Hotel hotel, but here's the reality..."
 
 **[Gesture to profile]**
 
@@ -71,7 +71,7 @@
 
 **[Navigate to Feed tab with confidence]**
 
-> "Sarah opens Marriott Voyage. Immediately, she sees 12 other travelers staying at her hotel RIGHT NOW."
+> "Sarah opens RoamMates. Immediately, she sees 12 other travelers staying at her hotel RIGHT NOW."
 
 **[Scroll through feed - point at screen]**
 
@@ -181,7 +181,7 @@
 
 **[Point to badges]**
 
-> "Two-tier verification. Silver: Email verification plus confirmed hotel booking through Marriott. You can't join unless you're actually staying at the hotel."
+> "Two-tier verification. Silver: Email verification plus confirmed hotel booking through Hotel. You can't join unless you're actually staying at the hotel."
 
 **[Swipe to Gold badge]**
 
@@ -195,11 +195,11 @@
 
 **[Look at judges directly]**
 
-> "We're not Facebook. We're not Tinder. We're a trusted travel community backed by Marriott's reputation."
+> "We're not Facebook. We're not Tinder. We're a trusted travel community backed by Hotel's reputation."
 
 ### The Trust Factor (4:50 - 5:00)
 
-> "Because at the end of the day, Sarah's parents need to feel safe when she's traveling solo. And with Marriott Voyage, they do."
+> "Because at the end of the day, Sarah's parents need to feel safe when she's traveling solo. And with RoamMates, they do."
 
 ---
 
@@ -253,11 +253,9 @@
 
 **[Walk forward slightly - commanding presence]**
 
-> "Marriott invested $10 billion in millennial-focused renovations. They KNOW this demographic is the future. We're giving them the social layer to capture that market."
 
 **[Point to partnership line]**
 
-> "Marriott Bonvoy integration means 180 million existing members are potential users on day one."
 
 ---
 
@@ -289,11 +287,11 @@
 
 ### The Ask (7:45 - 8:00)
 
-> "Pilot launch: Q2 2025. 5-10 Marriott properties. Partnership discussions already underway."
+> "Pilot launch: Q2 2025. 5-10 Hotel properties. Partnership discussions already underway."
 
 **[Confident, strong finish]**
 
-> "Marriott Voyage. From solo to social, instantly."
+> "RoamMates. From solo to social, instantly."
 
 **[Hold eye contact, smile]**
 
@@ -309,9 +307,9 @@
 
 > "Three-layer approach: Verification ensures real identity. Report system with 24-hour moderation response. And automatic chat expiration after checkout means no persistent harassment after travel ends. Plus, every interaction is reviewable - harassers get banned fast."
 
-### "Why would Marriott partner with you?"
+### "Why would Hotel partner with you?"
 
-> "Marriott spent $10 billion on millennial renovations but lacks the social layer Gen-Z expects. We increase booking length - our data shows social travelers stay 1.3 nights longer on average. And we drive repeat bookings - 60% of our users check hotel availability for their NEXT trip before leaving their current hotel."
+> "Hotel partners could promote local experiences at check-in and help solo travelers find small-group activities during their stay."
 
 ### "What about competition with Airbnb Experiences?"
 
@@ -319,7 +317,7 @@
 
 ### "How do you scale the verification?"
 
-> "Silver verification is automated - API integration with Marriott's booking system. Gold verification uses Stripe Identity (same tech Airbnb uses) at $1.50 per verification. Cost is covered by increased booking conversion."
+> "Silver verification is automated - API integration with Hotel's booking system. Gold verification uses Stripe Identity (same tech Airbnb uses) at $1.50 per verification. Cost is covered by increased booking conversion."
 
 ### "What if hotels are in different cities?"
 
@@ -327,11 +325,10 @@
 
 ### "What's your user acquisition strategy?"
 
-> "Marriott Bonvoy has 180 million members. We launch as a Bonvoy perk - 'Unlock social features at no extra cost.' We also have QR codes in hotel lobbies and partnership with hotel concierge teams who recommend us to solo travelers. Zero ad spend for pilot."
 
 ### "How quickly can you build this for real?"
 
-> "We have a working MVP. 3 months to production-ready with proper testing, security audits, and Marriott API integration. 6 months to pilot launch with onboarding and support systems."
+> "We have a working MVP. 3 months to production-ready with proper testing, security audits, and Hotel API integration. 6 months to pilot launch with onboarding and support systems."
 
 ---
 

@@ -23,6 +23,7 @@ import { OnboardingStackParamList } from '../../navigation/OnboardingNavigator';
 import { COLORS, SPACING, BORDER_RADIUS } from '../../constants/theme';
 import { useAuth } from '../../hooks/useAuth';
 import { createUserProfile } from '../../lib/firebase/users';
+import { HOTELS } from '../../lib/data/seedData';
 import type { VibeTagId } from '../../lib/types';
 
 type HotelSelectionScreenProps = {
@@ -30,76 +31,7 @@ type HotelSelectionScreenProps = {
   route: RouteProp<OnboardingStackParamList, 'HotelSelection'>;
 };
 
-// =============================================================================
-// MOCK HOTEL DATA
-// =============================================================================
-
-interface Hotel {
-  id: string;
-  name: string;
-  city: string;
-  country: string;
-  emoji: string;
-}
-
-const MOCK_HOTELS: Hotel[] = [
-  {
-    id: 'marriott-lisbon',
-    name: 'Marriott Lisbon',
-    city: 'Lisbon',
-    country: 'Portugal',
-    emoji: '🇵🇹',
-  },
-  {
-    id: 'marriott-barcelona',
-    name: 'Marriott Barcelona',
-    city: 'Barcelona',
-    country: 'Spain',
-    emoji: '🇪🇸',
-  },
-  {
-    id: 'marriott-tulum',
-    name: 'Marriott Tulum',
-    city: 'Tulum',
-    country: 'Mexico',
-    emoji: '🇲🇽',
-  },
-  {
-    id: 'marriott-bali',
-    name: 'Marriott Bali',
-    city: 'Bali',
-    country: 'Indonesia',
-    emoji: '🇮🇩',
-  },
-  {
-    id: 'marriott-tokyo',
-    name: 'Marriott Tokyo',
-    city: 'Tokyo',
-    country: 'Japan',
-    emoji: '🇯🇵',
-  },
-  {
-    id: 'marriott-paris',
-    name: 'Marriott Paris',
-    city: 'Paris',
-    country: 'France',
-    emoji: '🇫🇷',
-  },
-  {
-    id: 'marriott-dubai',
-    name: 'Marriott Dubai',
-    city: 'Dubai',
-    country: 'UAE',
-    emoji: '🇦🇪',
-  },
-  {
-    id: 'marriott-nyc',
-    name: 'Marriott Times Square',
-    city: 'New York',
-    country: 'USA',
-    emoji: '🇺🇸',
-  },
-];
+type Hotel = Pick<(typeof HOTELS)[number], 'id' | 'name' | 'city' | 'country' | 'emoji'>;
 
 const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation, route }) => {
   const { name, photoUri, status, vibes } = route.params;
@@ -108,19 +40,33 @@ const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation,
   const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
   const [isCreatingProfile, setIsCreatingProfile] = useState(false);
 
-  const filteredHotels = MOCK_HOTELS.filter(
+  const [addingHotel, setAddingHotel] = useState(false);
+  const [customHotelName, setCustomHotelName] = useState('');
+  const [customCity, setCustomCity] = useState('');
+  const [customCountry, setCustomCountry] = useState('');
+  const customFields = [customHotelName, customCity, customCountry].map(value => value.trim());
+  const hotelToSave = addingHotel
+    ? customFields.every(Boolean)
+      ? {
+          id: 'stay_' + customFields.map(value =>
+            encodeURIComponent(value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' '))
+          ).join(':'),
+          name: customFields[0],
+          city: customFields[1],
+          country: customFields[2],
+        }
+      : null
+    : selectedHotel;
+
+  const filteredHotels = HOTELS.filter(
     (hotel) =>
       hotel.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       hotel.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
       hotel.country.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleSelectHotel = (hotel: Hotel) => {
-    setSelectedHotel(hotel);
-  };
-
   const handleComplete = async () => {
-    if (!selectedHotel || !user) return;
+    if (!hotelToSave || !user) return;
 
     setIsCreatingProfile(true);
 
@@ -151,8 +97,9 @@ const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation,
           profileImageUrl: photoUri || null,
           bio: status || null,
           vibes: vibes as VibeTagId[],
-          marriottBonvoyNumber: null,
-          currentHotelId: selectedHotel.id,
+          currentHotelId: hotelToSave.id,
+          currentHotelName: hotelToSave.name,
+          currentHotelCity: hotelToSave.city,
         },
         {
           email: user.email || '',
@@ -166,7 +113,7 @@ const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation,
       setHasProfile(true);
 
       Alert.alert(
-        'Welcome to Marriott Connect! 🎉',
+        'Welcome to RoamMates! 🎉',
         'Your profile has been created successfully. Start connecting with travelers!',
         [{ text: 'Get Started' }]
       );
@@ -198,56 +145,85 @@ const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation,
             </Text>
           </View>
 
-          {/* Search Bar */}
-          <View style={styles.searchContainer}>
-            <Text style={styles.searchIcon}>🔍</Text>
-            <TextInput
-              style={styles.searchInput}
-              placeholder="Search hotels..."
-              placeholderTextColor={COLORS.textTertiary}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              autoCapitalize="words"
-            />
-          </View>
+          <TouchableOpacity onPress={() => setAddingHotel(value => !value)}>
+            <Text style={styles.hotelName}>
+              {addingHotel ? 'Choose a demo hotel' : 'Add my hotel'}
+            </Text>
+          </TouchableOpacity>
 
-          {/* Hotels List */}
-          <View style={styles.hotelsList}>
-            {filteredHotels.length > 0 ? (
-              filteredHotels.map((hotel) => (
-                <TouchableOpacity
-                  key={hotel.id}
-                  style={[
-                    styles.hotelCard,
-                    selectedHotel?.id === hotel.id && styles.hotelCardSelected,
-                  ]}
-                  onPress={() => handleSelectHotel(hotel)}
-                >
-                  <Text style={styles.hotelEmoji}>{hotel.emoji}</Text>
-                  <View style={styles.hotelInfo}>
-                    <Text style={styles.hotelName}>{hotel.name}</Text>
-                    <Text style={styles.hotelLocation}>
-                      {hotel.city}, {hotel.country}
-                    </Text>
-                  </View>
-                  {selectedHotel?.id === hotel.id && (
-                    <View style={styles.selectedIndicator}>
-                      <Text style={styles.selectedIcon}>✓</Text>
-                    </View>
-                  )}
-                </TouchableOpacity>
-              ))
-            ) : (
-              <View style={styles.emptyState}>
-                <Text style={styles.emptyIcon}>🏨</Text>
-                <Text style={styles.emptyText}>No hotels found</Text>
-                <Text style={styles.emptySubtext}>Try a different search term</Text>
+          {addingHotel ? (
+            <>
+              {([
+                ['Hotel name', customHotelName, setCustomHotelName],
+                ['City', customCity, setCustomCity],
+                ['Country', customCountry, setCustomCountry],
+              ] as const).map(([label, value, onChangeText]) => (
+                <TextInput
+                  key={label}
+                  accessibilityLabel={label}
+                  style={[styles.searchContainer, styles.searchInput]}
+                  placeholder={label}
+                  maxLength={70}
+                  value={value}
+                  onChangeText={onChangeText}
+                  autoCapitalize="words"
+                />
+              ))}
+            </>
+          ) : (
+            <>
+              {/* Search Bar */}
+              <View style={styles.searchContainer}>
+                <Text style={styles.searchIcon}>🔍</Text>
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search hotels..."
+                  placeholderTextColor={COLORS.textTertiary}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  autoCapitalize="words"
+                />
               </View>
-            )}
-          </View>
+
+              {/* Hotels List */}
+              <View style={styles.hotelsList}>
+                {filteredHotels.length > 0 ? (
+                  filteredHotels.map((hotel) => (
+                    <TouchableOpacity
+                      key={hotel.id}
+                      style={[
+                        styles.hotelCard,
+                        selectedHotel?.id === hotel.id && styles.hotelCardSelected,
+                      ]}
+                      onPress={() => setSelectedHotel(hotel)}
+                    >
+                      <Text style={styles.hotelEmoji}>{hotel.emoji}</Text>
+                      <View style={styles.hotelInfo}>
+                        <Text style={styles.hotelName}>{hotel.name}</Text>
+                        <Text style={styles.hotelLocation}>
+                          {hotel.city}, {hotel.country}
+                        </Text>
+                      </View>
+                      {selectedHotel?.id === hotel.id && (
+                        <View style={styles.selectedIndicator}>
+                          <Text style={styles.selectedIcon}>✓</Text>
+                        </View>
+                      )}
+                    </TouchableOpacity>
+                  ))
+                ) : (
+                  <View style={styles.emptyState}>
+                    <Text style={styles.emptyIcon}>🏨</Text>
+                    <Text style={styles.emptyText}>No hotels found</Text>
+                    <Text style={styles.emptySubtext}>Try a different search term</Text>
+                  </View>
+                )}
+              </View>
+            </>
+          )}
 
           {/* Info Note */}
-          {!selectedHotel && (
+          {!hotelToSave && (
             <View style={styles.infoBox}>
               <Text style={styles.infoIcon}>💡</Text>
               <Text style={styles.infoText}>
@@ -263,10 +239,10 @@ const HotelSelectionScreen: React.FC<HotelSelectionScreenProps> = ({ navigation,
         <TouchableOpacity
           style={[
             styles.completeButton,
-            (!selectedHotel || isCreatingProfile) && styles.completeButtonDisabled,
+            (!hotelToSave || isCreatingProfile) && styles.completeButtonDisabled,
           ]}
           onPress={handleComplete}
-          disabled={!selectedHotel || isCreatingProfile}
+          disabled={!hotelToSave || isCreatingProfile}
         >
           {isCreatingProfile ? (
             <ActivityIndicator color={COLORS.white} />

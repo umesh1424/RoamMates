@@ -64,7 +64,8 @@ export const createUserProfile = async (
     profileImageUrl?: string | null;
     bio?: string | null;
     vibes: VibeTagId[];
-    marriottBonvoyNumber?: string | null;
+    currentHotelName?: string;
+    currentHotelCity?: string;
     currentHotelId?: string | null;
   },
   privateData?: {
@@ -97,9 +98,9 @@ export const createUserProfile = async (
       profileImageUrl: publicData.profileImageUrl || null,
       bio: publicData.bio || null,
       vibes: vibesArray,
-      marriottBonvoyNumber: publicData.marriottBonvoyNumber || null,
       currentHotelId: publicData.currentHotelId || null,
-      bonvoyPoints: 0,
+      ...(publicData.currentHotelName && { currentHotelName: publicData.currentHotelName }),
+      ...(publicData.currentHotelCity && { currentHotelCity: publicData.currentHotelCity }),
       joinedAt: Timestamp.now(),
       lastActiveAt: Timestamp.now(),
       isOnline: true,
@@ -200,7 +201,7 @@ export const getUserPrivateData = async (userId: string): Promise<UserPrivate | 
  */
 export const updateUserProfile = async (
   userId: string,
-  updates: Partial<Omit<UserPublic, 'id' | 'joinedAt' | 'bonvoyPoints' | 'totalFriends' | 'totalPlans' | 'totalPosts'>>
+  updates: Partial<Omit<UserPublic, 'id' | 'joinedAt' | 'totalFriends' | 'totalPlans' | 'totalPosts'>>
 ): Promise<void> => {
   try {
     const userRef = doc(firestore, 'users_public', userId);
@@ -323,27 +324,6 @@ export const getUsersByVibes = async (vibe: VibeTagId, limit: number = 20): Prom
 // =============================================================================
 
 /**
- * Increment user's Bonvoy points
- * (Should be done via Cloud Function in production)
- */
-export const incrementBonvoyPoints = async (userId: string, points: number): Promise<void> => {
-  try {
-    const userRef = doc(firestore, 'users_public', userId);
-    const userSnap = await getDoc(userRef);
-
-    if (userSnap.exists()) {
-      const currentPoints = userSnap.data().bonvoyPoints || 0;
-      await updateDoc(userRef, {
-        bonvoyPoints: currentPoints + points,
-      });
-      console.log(`✅ Added ${points} Bonvoy points to user ${userId}`);
-    }
-  } catch (error: any) {
-    console.error('Error incrementing Bonvoy points:', error);
-  }
-};
-
-/**
  * Update user statistics
  * (Should be done via Cloud Function in production)
  */
@@ -377,6 +357,5 @@ export default {
   updateOnlineStatus,
   getUsersByHotel,
   getUsersByVibes,
-  incrementBonvoyPoints,
   updateUserStats,
 };

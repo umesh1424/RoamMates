@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions, ScrollView } from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity, Dimensions, ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { OnboardingStackParamList } from '../../navigation/OnboardingNavigator';
@@ -38,10 +38,14 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
         {/* Logo Area */}
         <View style={styles.logoContainer}>
           <View style={styles.logoCircle}>
-            <Text style={styles.logoText}>M</Text>
+            <Image
+              source={require('../../../assets/icon.png')}
+              style={styles.logo}
+              accessible={false}
+            />
           </View>
-          <Text style={styles.appName}>Marriott Connect</Text>
-          <Text style={styles.tagline}>Where travelers connect</Text>
+          <Text style={styles.appName}>RoamMates</Text>
+          <Text style={styles.tagline}>Meet other solo travelers</Text>
         </View>
 
         {/* Value Propositions */}
@@ -58,8 +62,8 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
           />
           <BenefitItem
             icon="💫"
-            title="Make lifelong connections"
-            description="Build friendships that last"
+            title="Make plans together"
+            description="RSVP to group activities and chat"
           />
         </View>
 
@@ -69,7 +73,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
         </TouchableOpacity>
 
         {/* Footer */}
-        <Text style={styles.footer}>Free to join • Earn Bonvoy Points</Text>
+        <Text style={styles.footer}>Free to join</Text>
       </ScrollView>
     </View>
   );
@@ -140,10 +144,10 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 8,
   },
-  logoText: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: COLORS.primary,
+  logo: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
   },
   appName: {
     fontSize: 32,

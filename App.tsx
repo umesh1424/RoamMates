@@ -86,7 +86,7 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Marriott Connect</Text>
+      <Text style={styles.title}>RoamMates</Text>
       <Text style={styles.subtitle}>Connecting travelers...</Text>
       <ActivityIndicator size="large" color={COLORS.primary} style={{ marginTop: 20 }} />
       <StatusBar style="auto" />

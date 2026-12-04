@@ -59,7 +59,6 @@ export interface PlanFeedItem extends BaseFeedItem {
   attendees: number;
   attendeeAvatars: string[]; // Up to 3 avatar URLs
   imageUrl?: string;
-  bonvoyPoints: number;
   isSponsored: boolean;
   sponsoredRank?: number;
   hotelId: string;
@@ -203,11 +202,11 @@ export async function getVibeMatches(
           timestamp: userData.createdAt || Timestamp.now(),
           user: {
             id: personId,
-            name: userData.name,
+            name: userData.displayName || userData.name || 'Traveler',
             bio: userData.bio,
             vibes: personVibes,
             profileImageUrl: userData.profileImageUrl,
-            isVerified: userData.isVerified,
+            isVerified: userData.verified ?? userData.isVerified,
             statusMessage: userData.statusMessage,
             createdAt: userData.createdAt,
           },
@@ -288,7 +287,6 @@ export async function getRecommendedPlans(
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,

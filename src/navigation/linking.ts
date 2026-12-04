@@ -3,9 +3,9 @@
  *
  * Configures deep links for the app, allowing users to navigate directly
  * to specific screens via URLs like:
- * - marriottconnect://feed
- * - marriottconnect://plan/123
- * - marriottconnect://profile/user-id
+ * - roammates://feed
+ * - roammates://plan/123
+ * - roammates://profile/user-id
  */
 
 import { LinkingOptions } from '@react-navigation/native';
@@ -15,7 +15,7 @@ import { RootStackParamList, SCREEN_NAMES } from '../lib/types/navigation';
 const prefix = Linking.createURL('/');
 
 export const linking: LinkingOptions<RootStackParamList> = {
-  prefixes: [prefix, 'marriottconnect://', 'https://marriottconnect.com'],
+  prefixes: [prefix, 'roammates://'],
   config: {
     screens: {
       [SCREEN_NAMES.ONBOARDING]: 'onboarding',
@@ -62,7 +62,6 @@ export const linking: LinkingOptions<RootStackParamList> = {
               [SCREEN_NAMES.FRIEND_REQUESTS]: 'requests',
               [SCREEN_NAMES.ADD_FRIENDS]: 'add-friends',
               [SCREEN_NAMES.SETTINGS]: 'settings',
-              [SCREEN_NAMES.BONVOY_HISTORY]: 'bonvoy',
               [SCREEN_NAMES.MY_BOOKINGS]: 'bookings',
             },
           },

@@ -6,6 +6,6 @@ interface LoadingSpinnerProps {
   color?: string;
 }
 
-export default function LoadingSpinner({ size = 40, color = '#8B1538' }: LoadingSpinnerProps) {
+export default function LoadingSpinner({ size = 40, color = '#12645B' }: LoadingSpinnerProps) {
   return <ActivityIndicator size={size > 30 ? 'large' : 'small'} color={color} />;
 }

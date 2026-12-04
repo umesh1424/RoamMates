@@ -1,6 +1,6 @@
 # Error Handling Guide
 
-Comprehensive guide to error handling in Marriott Voyage.
+Comprehensive guide to error handling in RoamMates.
 
 ---
 

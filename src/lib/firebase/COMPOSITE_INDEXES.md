@@ -1,6 +1,6 @@
 # Firestore Composite Indexes
 
-This document contains all the composite indexes required for Marriott Connect. These indexes optimize complex queries that filter and sort on multiple fields.
+This document contains all the composite indexes required for RoamMates. These indexes optimize complex queries that filter and sort on multiple fields.
 
 ## Why Composite Indexes?
 

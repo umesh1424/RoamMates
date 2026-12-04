@@ -43,7 +43,6 @@ export const SCREEN_NAMES = {
   PRIVACY: 'Privacy',
   SAFETY_TIPS: 'SafetyTips',
   REPORT_HISTORY: 'ReportHistory',
-  BONVOY_HISTORY: 'BonvoyHistory',
   MY_BOOKINGS: 'MyBookings',
   DEVELOPER_SETTINGS: 'DeveloperSettings',
 
@@ -67,6 +66,7 @@ export type FeedStackParamList = {
     planId: string;
     activityId?: string;
   };
+  GroupInfo: { chatId: string; planId: string };
   [SCREEN_NAMES.CHAT]: {
     chatId?: string;
     otherUserId?: string;
@@ -110,7 +110,6 @@ export type ProfileStackParamList = {
   [SCREEN_NAMES.PRIVACY]: undefined;
   [SCREEN_NAMES.SAFETY_TIPS]: undefined;
   [SCREEN_NAMES.REPORT_HISTORY]: undefined;
-  [SCREEN_NAMES.BONVOY_HISTORY]: undefined;
   [SCREEN_NAMES.MY_BOOKINGS]: undefined;
   [SCREEN_NAMES.DEVELOPER_SETTINGS]: undefined;
 };
@@ -251,11 +250,6 @@ export type AddFriendsScreenProps = NativeStackScreenProps<
 export type SettingsScreenProps = NativeStackScreenProps<
   ProfileStackParamList,
   typeof SCREEN_NAMES.SETTINGS
->;
-
-export type BonvoyHistoryScreenProps = NativeStackScreenProps<
-  ProfileStackParamList,
-  typeof SCREEN_NAMES.BONVOY_HISTORY
 >;
 
 export type MyBookingsScreenProps = NativeStackScreenProps<

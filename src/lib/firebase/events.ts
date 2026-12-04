@@ -3,7 +3,7 @@
  *
  * Handles event discovery and browsing including:
  * - Fetching events with filters
- * - Marriott events and partner venue events
+ * - Hotel-hosted events and local experiences
  * - Event search
  * - Vibe-based filtering
  * - Date/price/distance filtering
@@ -29,7 +29,7 @@ import { PlanFeedItem } from './feed';
 // TYPES
 // =============================================================================
 
-export type EventType = 'all' | 'marriott_event' | 'partner_venue';
+export type EventType = 'all' | 'hotel_hosted' | 'local_experience';
 
 export interface EventFilters {
   vibes?: string[];
@@ -54,7 +54,7 @@ export interface EventLocation {
 
 export interface Event extends PlanFeedItem {
   location?: EventLocation;
-  planType: 'marriott_event' | 'partner_venue' | 'user_created';
+  planType: 'hotel_hosted' | 'local_experience' | 'user_created';
   distance?: number; // calculated based on user location
 }
 
@@ -123,7 +123,6 @@ export async function getEvents(
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,
@@ -241,13 +240,13 @@ function applyClientFilters(events: Event[], filters?: EventFilters): Event[] {
 }
 
 // =============================================================================
-// GET MARRIOTT EVENTS
+// GET HOTEL EVENTS
 // =============================================================================
 
 /**
- * Get Marriott-hosted events
+ * Get Hotel-hosted events
  */
-export async function getMarriottEvents(
+export async function getHotelHostedEvents(
   hotelId: string,
   limitCount: number = 20
 ): Promise<Event[]> {
@@ -258,7 +257,7 @@ export async function getMarriottEvents(
     const q = query(
       plansRef,
       where('hotelId', '==', hotelId),
-      where('planType', '==', 'marriott_event'),
+      where('planType', '==', 'hotel_hosted'),
       where('startTime', '>', now),
       where('isActive', '==', true),
       orderBy('startTime', 'asc'),
@@ -290,13 +289,12 @@ export async function getMarriottEvents(
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,
         vibes: planData.vibes || [],
         creatorId: planData.creatorId,
-        planType: 'marriott_event',
+        planType: 'hotel_hosted',
         location: planData.location
           ? {
               latitude: planData.location.latitude,
@@ -309,19 +307,19 @@ export async function getMarriottEvents(
 
     return events;
   } catch (error) {
-    console.error('Error getting Marriott events:', error);
+    console.error('Error getting Hotel events:', error);
     return [];
   }
 }
 
 // =============================================================================
-// GET PARTNER EVENTS
+// GET LOCAL EXPERIENCES
 // =============================================================================
 
 /**
- * Get partner venue events
+ * Get local experiences
  */
-export async function getPartnerEvents(
+export async function getLocalExperiences(
   hotelId: string,
   limitCount: number = 20
 ): Promise<Event[]> {
@@ -332,7 +330,7 @@ export async function getPartnerEvents(
     const q = query(
       plansRef,
       where('hotelId', '==', hotelId),
-      where('planType', '==', 'partner_venue'),
+      where('planType', '==', 'local_experience'),
       where('startTime', '>', now),
       where('isActive', '==', true),
       orderBy('startTime', 'asc'),
@@ -364,13 +362,12 @@ export async function getPartnerEvents(
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,
         vibes: planData.vibes || [],
         creatorId: planData.creatorId,
-        planType: 'partner_venue',
+        planType: 'local_experience',
         location: planData.location
           ? {
               latitude: planData.location.latitude,
@@ -383,7 +380,7 @@ export async function getPartnerEvents(
 
     return events;
   } catch (error) {
-    console.error('Error getting partner events:', error);
+    console.error('Error getting local experiences:', error);
     return [];
   }
 }
@@ -482,7 +479,6 @@ export async function getEventsByVibe(
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,
@@ -571,7 +567,6 @@ export async function getEventById(eventId: string): Promise<Event | null> {
       attendees: planData.attendees || 0,
       attendeeAvatars: planData.attendeeAvatars || [],
       imageUrl: planData.imageUrl,
-      bonvoyPoints: planData.bonvoyPoints || 0,
       isSponsored: planData.isSponsored || false,
       sponsoredRank: planData.sponsoredRank,
       hotelId: planData.hotelId,

@@ -1,4 +1,4 @@
-# Marriott Voyage - Hackathon Preparation Checklist
+# RoamMates - Hackathon Preparation Checklist
 
 Complete preparation guide for hackathon demo day.
 
@@ -357,8 +357,7 @@ Memorize these stats:
 - **15%** - Hotel booking commission
 - **20%** - Activity booking commission
 - **$330k** - Year 1 projected revenue
-- **180M** - Marriott Bonvoy members
-- **$10B** - Marriott's millennial investment
+- **$10B** - Hotel's millennial investment
 - **12** - Travelers at Sarah's hotel
 - **48 hours** - Chat expiration time
 - **5-10** - Hotels in pilot program

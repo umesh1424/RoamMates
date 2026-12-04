@@ -1,38 +1,87 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { PlanDetailsScreenProps } from '../lib/types/navigation';
+import { doc, DocumentData, onSnapshot } from 'firebase/firestore';
+import Button from '../components/Button';
 import { COLORS } from '../constants/theme';
+import { useToast } from '../contexts/ToastContext';
+import { useAuth } from '../hooks/useAuth';
+import { db } from '../lib/firebase/config';
+import { setGoing, subscribeToGoingPlans } from '../lib/firebase/rsvps';
 
-export default function PlanDetailsScreen({ route }: PlanDetailsScreenProps) {
-  const { planId } = route.params;
+type DetailsProps = {
+  route: { params: { planId: string } | { eventId: string } };
+};
+
+export default function PlanDetailsScreen({ route }: DetailsProps) {
+  const { user } = useAuth();
+  const { showError } = useToast();
+  const isEvent = 'eventId' in route.params;
+  const collectionName = isEvent ? 'events' : 'plans';
+  const id = 'eventId' in route.params ? route.params.eventId : route.params.planId;
+  const [details, setDetails] = useState<DocumentData | null>();
+  const [goingPlans, setGoingPlans] = useState<Set<string>>();
+  const [saving, setSaving] = useState(false);
+  const [rsvpError, setRsvpError] = useState(false);
+
+  useEffect(() => {
+    setDetails(undefined);
+    return onSnapshot(doc(db, collectionName, id), snapshot => {
+      setDetails(snapshot.data() ?? null);
+    }, () => setDetails(null));
+  }, [collectionName, id]);
+
+  useEffect(() => {
+    setGoingPlans(undefined);
+    setRsvpError(false);
+    if (!user) return;
+    return subscribeToGoingPlans(user.uid, setGoingPlans, () => setRsvpError(true));
+  }, [user]);
+
+  if (!details) {
+    return (
+      <View style={[styles.container, styles.content]}>
+        <Text style={styles.subtitle}>
+          {details === undefined ? 'Loading details…' : 'This activity is unavailable.'}
+        </Text>
+      </View>
+    );
+  }
+
+  const going = goingPlans?.has(id) ?? false;
+  const startTime = details.startTime?.toDate();
+  const location = details.venueName || details.venue?.name || details.location;
+
+  const handleRsvp = async () => {
+    if (!user || !goingPlans || saving) return;
+    setSaving(true);
+    try {
+      await setGoing(id, user.uid, !going, user.displayName || 'Traveler');
+    } catch {
+      showError('Could not update your RSVP');
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Plan Details</Text>
-        <Text style={styles.subtitle}>Plan ID: {planId}</Text>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📍 Location</Text>
-          <Text style={styles.sectionText}>Sample Hotel, New York</Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📅 Date & Time</Text>
-          <Text style={styles.sectionText}>Tomorrow at 2:00 PM</Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>👥 Participants</Text>
-          <Text style={styles.sectionText}>5 travelers joined</Text>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>ℹ️ Description</Text>
-          <Text style={styles.sectionText}>
-            Join us for an amazing adventure! This is a placeholder description for a travel plan.
-          </Text>
-        </View>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>{details.title}</Text>
+        {location && <Text style={styles.subtitle}>{location}</Text>}
+        {startTime && <Text style={styles.subtitle}>{startTime.toLocaleString()}</Text>}
+        {details.description && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>About this activity</Text>
+            <Text style={styles.sectionText}>{details.description}</Text>
+          </View>
+        )}
+        {rsvpError && <Text style={styles.subtitle}>Could not load your RSVP.</Text>}
+        <Button
+          title={going ? 'Cancel RSVP' : 'RSVP'}
+          onPress={handleRsvp}
+          disabled={!goingPlans || !user}
+          loading={saving}
+        />
       </ScrollView>
     </View>
   );

@@ -98,47 +98,6 @@ export function InlineSuccess({ message, visible = true, style }: InlineSuccessP
 }
 
 /**
- * Points earned celebration
- */
-interface PointsEarnedProps {
-  visible: boolean;
-  points: number;
-  reason?: string;
-  onClose: () => void;
-}
-
-export function PointsEarned({ visible, points, reason, onClose }: PointsEarnedProps) {
-  useEffect(() => {
-    if (visible) {
-      // Haptic feedback
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-
-      // Auto close after 2.5 seconds
-      const timer = setTimeout(() => {
-        onClose();
-      }, 2500);
-
-      return () => clearTimeout(timer);
-    }
-  }, [visible, onClose]);
-
-  if (!visible) return null;
-
-  return (
-    <Modal transparent visible={visible} animationType="fade">
-      <View style={styles.pointsOverlay}>
-        <View style={styles.pointsContent}>
-          <Text style={styles.pointsIcon}>⭐</Text>
-          <Text style={styles.pointsAmount}>+{points}</Text>
-          <Text style={styles.pointsLabel}>Points Earned!</Text>
-          {reason && <Text style={styles.pointsReason}>{reason}</Text>}
-        </View>
-      </View>
-    </Modal>
-  );
-}
-
-/**
  * Badge earned celebration
  */
 interface BadgeEarnedProps {
@@ -270,41 +229,6 @@ const styles = StyleSheet.create({
     color: '#065F46',
     flex: 1,
     fontWeight: '500',
-  },
-  // Points Earned
-  pointsOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  pointsContent: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 40,
-    alignItems: 'center',
-    minWidth: 250,
-  },
-  pointsIcon: {
-    fontSize: 64,
-    marginBottom: 16,
-  },
-  pointsAmount: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#F59E0B',
-    marginBottom: 8,
-  },
-  pointsLabel: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-  },
-  pointsReason: {
-    fontSize: 14,
-    color: '#999',
-    marginTop: 8,
-    textAlign: 'center',
   },
   // Badge Earned
   badgeOverlay: {

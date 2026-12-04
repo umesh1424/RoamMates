@@ -5,7 +5,6 @@
  * - Creating bookings with seat selection
  * - Managing booking status
  * - QR code generation
- * - Bonvoy points calculation
  * - Commission calculation
  * - User booking history
  */
@@ -45,7 +44,6 @@ export interface Booking {
   planId: string;
   seats: number;
   totalPrice: number;
-  bonvoyPoints: number;
   commission: number;
   status: BookingStatus;
   qrCode: string;
@@ -72,14 +70,6 @@ export function calculateCommission(price: number, rate: number = 0.1): number {
   return Math.round(price * rate * 100) / 100;
 }
 
-/**
- * Calculate Bonvoy points to earn
- * 10 points per dollar spent
- */
-export function calculateBonvoyPoints(price: number): number {
-  return Math.floor(price * 10);
-}
-
 // =============================================================================
 // QR CODE GENERATION
 // =============================================================================
@@ -88,7 +78,7 @@ export function calculateBonvoyPoints(price: number): number {
  * Generate QR code string for booking
  */
 export function generateQRCode(bookingId: string): string {
-  return `MARRIOTT-${bookingId}`;
+  return `ROAMMATES-${bookingId}`;
 }
 
 // =============================================================================
@@ -166,7 +156,6 @@ export async function createBooking(
       // Calculate prices and points
       const pricePerPerson = planData.price || 0;
       const totalPrice = pricePerPerson * seats;
-      const bonvoyPoints = calculateBonvoyPoints(totalPrice);
       const commission = calculateCommission(totalPrice);
 
       // Create booking document
@@ -180,7 +169,6 @@ export async function createBooking(
         planId,
         seats,
         totalPrice,
-        bonvoyPoints,
         commission,
         status: 'confirmed',
         qrCode,
@@ -291,7 +279,6 @@ export async function getUserBookings(userId: string): Promise<BookingHistory> {
           attendees: planData.attendees || 0,
           attendeeAvatars: planData.attendeeAvatars || [],
           imageUrl: planData.imageUrl,
-          bonvoyPoints: planData.bonvoyPoints || 0,
           isSponsored: planData.isSponsored || false,
           sponsoredRank: planData.sponsoredRank,
           hotelId: planData.hotelId,
@@ -307,7 +294,6 @@ export async function getUserBookings(userId: string): Promise<BookingHistory> {
         planId: data.planId,
         seats: data.seats,
         totalPrice: data.totalPrice,
-        bonvoyPoints: data.bonvoyPoints,
         commission: data.commission,
         status: data.status,
         qrCode: data.qrCode,
@@ -377,7 +363,6 @@ export async function getBookingById(bookingId: string): Promise<Booking | null>
         attendees: planData.attendees || 0,
         attendeeAvatars: planData.attendeeAvatars || [],
         imageUrl: planData.imageUrl,
-        bonvoyPoints: planData.bonvoyPoints || 0,
         isSponsored: planData.isSponsored || false,
         sponsoredRank: planData.sponsoredRank,
         hotelId: planData.hotelId,
@@ -393,7 +378,6 @@ export async function getBookingById(bookingId: string): Promise<Booking | null>
       planId: data.planId,
       seats: data.seats,
       totalPrice: data.totalPrice,
-      bonvoyPoints: data.bonvoyPoints,
       commission: data.commission,
       status: data.status,
       qrCode: data.qrCode,
@@ -554,7 +538,6 @@ export async function checkUserBooking(
       planId: data.planId,
       seats: data.seats,
       totalPrice: data.totalPrice,
-      bonvoyPoints: data.bonvoyPoints,
       commission: data.commission,
       status: data.status,
       qrCode: data.qrCode,

@@ -6,7 +6,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const HACKATHON_MODE_KEY = '@marriott_hackathon_mode';
+export const HACKATHON_MODE_KEY = '@roammates_hackathon_mode';
 
 /**
  * Demo accounts for hackathon presentation
@@ -76,7 +76,6 @@ export const DEMO_SEQUENCE = [
       'Event: Tapas Tour Tonight - 12 people going',
       'Book seat - instant confirmation',
       'QR code for check-in',
-      'Points earned (gamification)',
     ],
     duration: 120,
   },
@@ -134,7 +133,6 @@ export const DEMO_SEQUENCE = [
       '20% commission on tours/activities',
       '$330k projected Year 1 revenue',
       '5-10 hotel pilot program',
-      'Partnership with Marriott Bonvoy',
       'Gen-Z focused (70% of solo travelers)',
     ],
     duration: 60,

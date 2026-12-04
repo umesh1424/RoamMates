@@ -8,7 +8,8 @@ import FeedScreen from '../screens/FeedScreen';
 import PlanDetailsScreen from '../screens/PlanDetailsScreen';
 import UserProfileScreen from '../screens/profile/UserProfileScreen';
 import BookingScreen from '../screens/BookingScreen';
-import ChatScreen from '../screens/ChatScreen';
+import ChatScreen from '../screens/messages/ChatScreen';
+import GroupInfoScreen from '../screens/messages/GroupInfoScreen';
 
 // Components
 import AppHeader from '../components/AppHeader';
@@ -69,6 +70,11 @@ export default function FeedStack() {
         options={({ route }) => ({
           title: route.params.planTitle || 'Chat',
         })}
+      />
+      <Stack.Screen
+        name="GroupInfo"
+        component={GroupInfoScreen}
+        options={{ title: 'Group info' }}
       />
     </Stack.Navigator>
   );

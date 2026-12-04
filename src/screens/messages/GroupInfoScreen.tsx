@@ -84,7 +84,6 @@ export default function GroupInfoScreen() {
               attendees: planData.attendees || 0,
               attendeeAvatars: planData.attendeeAvatars || [],
               imageUrl: planData.imageUrl,
-              bonvoyPoints: planData.bonvoyPoints || 0,
               isSponsored: planData.isSponsored || false,
               sponsoredRank: planData.sponsoredRank,
               hotelId: planData.hotelId,

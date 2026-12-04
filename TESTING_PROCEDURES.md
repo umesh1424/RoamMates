@@ -1,4 +1,4 @@
-# Marriott Voyage - Testing Procedures
+# RoamMates - Testing Procedures
 
 Standard procedures and best practices for testing the app.
 

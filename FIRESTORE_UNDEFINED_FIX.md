@@ -143,7 +143,6 @@ await createUserProfile(
     profileImageUrl: photoUri || null,  // Explicit null
     bio: status || null,  // Explicit null
     vibes: vibes as VibeTagId[],
-    marriottBonvoyNumber: null,
   },
   {
     email: user.email || '',

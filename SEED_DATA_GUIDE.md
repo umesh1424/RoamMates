@@ -114,8 +114,6 @@ Each user document contains:
   profileImageUrl: string,        // Random avatar
   bio: string,                     // Location-specific bio
   vibes: string[],                 // Array of vibe tags
-  marriottBonvoyNumber: null,
-  bonvoyPoints: number,            // Random 0-5000
   joinedAt: Timestamp,
   lastActiveAt: Timestamp,
   isOnline: boolean,               // 70% chance true
@@ -123,12 +121,12 @@ Each user document contains:
   totalPlans: number,              // Random 0-20
   totalPosts: number,              // Random 0-30
   verified: boolean,
-  currentHotelId: string,          // e.g., 'marriott-lisbon'
+  currentHotelId: string,          // e.g., 'hotel_lisbon'
   age: number
 }
 ```
 
-**User IDs follow pattern**: `seed_marriott-lisbon_user_1`, `seed_marriott-tokyo_user_3`, etc.
+**User IDs follow pattern**: `seed_hotel_lisbon_user_1`, `seed_hotel_tokyo_user_3`, etc.
 
 ### Events (plans collection)
 
@@ -152,14 +150,13 @@ Each event document contains:
   imageUrl: string | null,
   isSponsored: boolean,
   sponsoredRank: number | null,
-  bonvoyPoints: number,
   status: 'upcoming',
   createdAt: Timestamp,
   updatedAt: Timestamp
 }
 ```
 
-**Event IDs follow pattern**: `seed_marriott-paris_event_1`, etc.
+**Event IDs follow pattern**: `seed_hotel_paris_event_1`, etc.
 
 ### Posts (posts collection)
 
@@ -181,55 +178,55 @@ Each post document contains:
 }
 ```
 
-**Post IDs follow pattern**: `seed_marriott-bali_post_1`, etc.
+**Post IDs follow pattern**: `seed_hotel_bali_post_1`, etc.
 
 ---
 
 ## Sample Data by Location
 
-### Lisbon (marriott-lisbon)
+### Lisbon (hotel_lisbon)
 - **Users**: Sofia (food tour guide), Miguel (surf instructor), Emma (art student)
 - **Events**: Sunset Fado Night, Pastel de Nata Baking, Tram 28 Photo Walk
 - **Venues**: Time Out Market, PARK Bar, Cervejaria Ramiro
 - **Posts**: "Who's down for drinks in Bairro Alto tonight?"
 
-### Barcelona (marriott-barcelona)
+### Barcelona (hotel_barcelona)
 - **Users**: Carlos (tapas guide), Laura (flamenco dancer), David (photographer)
 - **Events**: Sagrada Familia Tour, Tapas & Flamenco, Paella Cooking Workshop
 - **Venues**: El Xampanyet, Paradiso, La Boqueria
 - **Posts**: "Tapas crawl through El Born tonight, let's go!"
 
-### Tulum (marriott-tulum)
+### Tulum (hotel_tulum)
 - **Users**: Diego (cenote diving instructor), Camila (yoga teacher), Jake (photographer)
 - **Events**: Cenote Diving, Sunrise Yoga, Mayan Ruins Tour
 - **Venues**: Hartwood, Papaya Playa Project, El Asadero
 - **Posts**: "Sunrise yoga on the beach tomorrow, all welcome!"
 
-### Bali (marriott-bali)
+### Bali (hotel_bali)
 - **Users**: Made (tour guide), Sarah (yoga teacher), Liam (surf coach)
 - **Events**: Mount Batur Trek, Balinese Cooking Class, Yoga Retreat
 - **Venues**: Locavore, Potato Head Beach Club, Warung Biah Biah
 - **Posts**: "Sunrise trek up Mount Batur tomorrow 3am, who's brave?"
 
-### Tokyo (marriott-tokyo)
+### Tokyo (hotel_tokyo)
 - **Users**: Yuki (food blogger), Kenji (tech entrepreneur), Hiroshi (sake sommelier)
 - **Events**: Tsukiji Fish Market Tour, Karaoke Night, Sake Tasting
 - **Venues**: Tsukiji Market, Robot Restaurant, Ichiran Ramen
 - **Posts**: "Ramen crawl through Shinjuku tonight, let's do this!"
 
-### Paris (marriott-paris)
+### Paris (hotel_paris)
 - **Users**: Antoine (sommelier), Chloé (fashion designer), Amélie (pastry chef)
 - **Events**: Wine & Cheese Pairing, Macaron Baking, Eiffel Tower Picnic
 - **Venues**: Le Comptoir du Relais, Harry's New York Bar, Angelina
 - **Posts**: "Wine tasting in Le Marais tonight, who's classy?"
 
-### Dubai (marriott-dubai)
+### Dubai (hotel_dubai)
 - **Users**: Ahmed (hospitality consultant), Layla (personal shopper), Marcus (safari guide)
 - **Events**: Desert Safari & BBQ, Burj Khalifa Tour, Yacht Cruise
 - **Venues**: At.mosphere, Zuma, White Dubai
 - **Posts**: "Desert safari tonight, who's ready for dune bashing??"
 
-### NYC (marriott-nyc)
+### NYC (hotel_nyc)
 - **Users**: Michael (food tour guide), Jessica (Broadway actress), David (jazz club owner)
 - **Events**: Broadway Show & Dinner, NYC Food Tour, Brooklyn Art Tour
 - **Venues**: Katz's Deli, The Dead Rabbit, Levain Bakery
@@ -245,7 +242,7 @@ Edit `/src/lib/data/seedData.ts`:
 
 ```typescript
 export const SEED_USERS = {
-  'marriott-lisbon': [
+  'hotel_lisbon': [
     // ... existing users
     {
       firstName: 'Your',
@@ -263,7 +260,7 @@ export const SEED_USERS = {
 
 ```typescript
 export const SEED_EVENTS = {
-  'marriott-barcelona': [
+  'hotel_barcelona': [
     // ... existing events
     {
       title: 'Your Event Title',
@@ -272,7 +269,6 @@ export const SEED_EVENTS = {
       location: 'Barcelona',
       price: 25,
       capacity: 20,
-      bonvoyPoints: 300,
       vibes: ['culture', 'art'],
     },
   ],

@@ -144,7 +144,7 @@ const NameScreen: React.FC<NameScreenProps> = ({ navigation }) => {
           <View style={styles.infoBox}>
             <Text style={styles.infoIcon}>ℹ️</Text>
             <Text style={styles.infoText}>
-              Your name will be visible to other travelers on Marriott Connect
+              Your name will be visible to other travelers on RoamMates
             </Text>
           </View>
         </View>

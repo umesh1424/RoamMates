@@ -23,7 +23,6 @@ export default function BookingScreen({ route }: BookingScreenProps) {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>💰 Price</Text>
           <Text style={styles.price}>$50 per person</Text>
-          <Text style={styles.bonvoy}>+500 Bonvoy Points</Text>
         </View>
 
         <View style={styles.section}>
@@ -86,11 +85,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.textPrimary,
     marginBottom: 4,
-  },
-  bonvoy: {
-    fontSize: 14,
-    color: COLORS.primary,
-    fontWeight: '600',
   },
   placeholder: {
     backgroundColor: COLORS.backgroundSecondary,

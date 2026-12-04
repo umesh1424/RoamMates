@@ -11,7 +11,8 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
-import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+import type { ChatScreenProps } from '../../lib/types/navigation';
 import { COLORS } from '../../constants/theme';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../contexts/ToastContext';
@@ -28,24 +29,12 @@ import {
   isChatExpired,
 } from '../../lib/firebase/messages';
 
-type ChatScreenRouteProp = RouteProp<
-  {
-    Chat: {
-      chatId: string;
-      otherUserId: string;
-      otherUserName: string;
-    };
-  },
-  'Chat'
->;
-
-export default function ChatScreen() {
-  const route = useRoute<ChatScreenRouteProp>();
+export default function ChatScreen({ route }: ChatScreenProps) {
   const navigation = useNavigation();
   const { user } = useAuth();
   const { showError } = useToast();
 
-  const { chatId, otherUserId, otherUserName } = route.params;
+  const { chatId, otherUserName = 'Traveler' } = route.params;
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [chat, setChat] = useState<Chat | null>(null);
@@ -58,7 +47,10 @@ export default function ChatScreen() {
 
   // Load chat details
   useEffect(() => {
-    if (!user) return;
+    if (!user || !chatId) {
+      setLoading(false);
+      return;
+    }
 
     const loadChat = async () => {
       try {
@@ -115,7 +107,7 @@ export default function ChatScreen() {
 
   // Handle send message
   const handleSend = useCallback(async () => {
-    if (!user || !inputText.trim() || sending) return;
+    if (!user || !chatId || !inputText.trim() || sending) return;
 
     if (!chat || isChatExpired(chat)) {
       showError('This chat has expired');

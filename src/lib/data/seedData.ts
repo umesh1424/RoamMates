@@ -15,14 +15,14 @@ import { Timestamp } from 'firebase/firestore';
 // =============================================================================
 
 export const HOTELS = [
-  { id: 'marriott-lisbon', name: 'Marriott Lisbon', city: 'Lisbon', country: 'Portugal', emoji: '🇵🇹', timezone: 'Europe/Lisbon' },
-  { id: 'marriott-barcelona', name: 'Marriott Barcelona', city: 'Barcelona', country: 'Spain', emoji: '🇪🇸', timezone: 'Europe/Madrid' },
-  { id: 'marriott-tulum', name: 'Marriott Tulum', city: 'Tulum', country: 'Mexico', emoji: '🇲🇽', timezone: 'America/Cancun' },
-  { id: 'marriott-bali', name: 'Marriott Bali', city: 'Bali', country: 'Indonesia', emoji: '🇮🇩', timezone: 'Asia/Makassar' },
-  { id: 'marriott-tokyo', name: 'Marriott Tokyo', city: 'Tokyo', country: 'Japan', emoji: '🇯🇵', timezone: 'Asia/Tokyo' },
-  { id: 'marriott-paris', name: 'Marriott Paris', city: 'Paris', country: 'France', emoji: '🇫🇷', timezone: 'Europe/Paris' },
-  { id: 'marriott-dubai', name: 'Marriott Dubai', city: 'Dubai', country: 'UAE', emoji: '🇦🇪', timezone: 'Asia/Dubai' },
-  { id: 'marriott-nyc', name: 'Marriott Times Square', city: 'New York', country: 'USA', emoji: '🇺🇸', timezone: 'America/New_York' },
+  { id: 'hotel_lisbon', name: 'Tagus Lantern Hotel', city: 'Lisbon', country: 'Portugal', emoji: '🇵🇹', timezone: 'Europe/Lisbon' },
+  { id: 'hotel_barcelona', name: 'Cobalt Courtyard Hotel', city: 'Barcelona', country: 'Spain', emoji: '🇪🇸', timezone: 'Europe/Madrid' },
+  { id: 'hotel_tulum', name: 'Ceiba Tide Hotel', city: 'Tulum', country: 'Mexico', emoji: '🇲🇽', timezone: 'America/Cancun' },
+  { id: 'hotel_bali', name: 'Fern and Reef Hotel', city: 'Bali', country: 'Indonesia', emoji: '🇮🇩', timezone: 'Asia/Makassar' },
+  { id: 'hotel_tokyo', name: 'Paper Crane Court Hotel', city: 'Tokyo', country: 'Japan', emoji: '🇯🇵', timezone: 'Asia/Tokyo' },
+  { id: 'hotel_paris', name: 'Juniper Arcade Hotel', city: 'Paris', country: 'France', emoji: '🇫🇷', timezone: 'Europe/Paris' },
+  { id: 'hotel_dubai', name: 'Dune Lantern Hotel', city: 'Dubai', country: 'UAE', emoji: '🇦🇪', timezone: 'Asia/Dubai' },
+  { id: 'hotel_nyc', name: 'Hudson Kite Hotel', city: 'New York', country: 'USA', emoji: '🇺🇸', timezone: 'America/New_York' },
 ];
 
 // =============================================================================
@@ -30,7 +30,7 @@ export const HOTELS = [
 // =============================================================================
 
 export const SEED_USERS = {
-  'marriott-lisbon': [
+  'hotel_lisbon': [
     { firstName: 'Sofia', lastName: 'Costa', vibes: ['foodie', 'culture', 'nightlife'], bio: 'Portuguese food tour guide. Love sharing hidden gems! 🍷', age: 28, verified: true },
     { firstName: 'Miguel', lastName: 'Santos', vibes: ['adventure', 'beach', 'photography'], bio: 'Surf instructor exploring coastal Portugal 🏄', age: 32 },
     { firstName: 'Emma', lastName: 'Williams', vibes: ['culture', 'art', 'music'], bio: 'Art student from London, here for 3 months', age: 24 },
@@ -43,7 +43,7 @@ export const SEED_USERS = {
     { firstName: 'Ryan', lastName: 'Murphy', vibes: ['nightlife', 'sports', 'socializing'], bio: 'Football fan here for the big game!', age: 25 },
   ],
 
-  'marriott-barcelona': [
+  'hotel_barcelona': [
     { firstName: 'Carlos', lastName: 'García', vibes: ['foodie', 'culture', 'art'], bio: 'Tapas tour guide. Best pintxos in town! 🍤', age: 34, verified: true },
     { firstName: 'Laura', lastName: 'Martínez', vibes: ['beach', 'music', 'dancing'], bio: 'Flamenco dancer & beach volleyball player', age: 26 },
     { firstName: 'David', lastName: 'Cohen', vibes: ['architecture', 'photography', 'art'], bio: 'Architectural photographer documenting Gaudí', age: 31 },
@@ -56,7 +56,7 @@ export const SEED_USERS = {
     { firstName: 'Sophie', lastName: 'Dubois', vibes: ['culture', 'shopping', 'brunch'], bio: 'Fashion buyer on work trip, love making friends!', age: 30 },
   ],
 
-  'marriott-tulum': [
+  'hotel_tulum': [
     { firstName: 'Diego', lastName: 'Hernández', vibes: ['beach', 'adventure', 'nature'], bio: 'Cenote diving instructor. Best spots! 🤿', age: 30, verified: true },
     { firstName: 'Camila', lastName: 'Ruiz', vibes: ['yoga', 'wellness', 'spirituality'], bio: 'Yoga & meditation teacher. Sunrise sessions 🧘', age: 28 },
     { firstName: 'Jake', lastName: 'Morrison', vibes: ['adventure', 'photography', 'beach'], bio: 'Travel photographer capturing Mayan magic', age: 27 },
@@ -69,7 +69,7 @@ export const SEED_USERS = {
     { firstName: 'Emma', lastName: 'Thompson', vibes: ['yoga', 'wellness', 'vegan'], bio: 'Vegan chef & wellness coach', age: 35 },
   ],
 
-  'marriott-bali': [
+  'hotel_bali': [
     { firstName: 'Made', lastName: 'Wijaya', vibes: ['culture', 'spirituality', 'nature'], bio: 'Balinese tour guide. Temple tours & ceremonies 🕉️', age: 35, verified: true },
     { firstName: 'Sarah', lastName: 'Johnson', vibes: ['yoga', 'wellness', 'meditation'], bio: 'Yoga teacher training in Ubud. Daily classes! 🧘‍♀️', age: 29 },
     { firstName: 'Liam', lastName: 'O\'Connor', vibes: ['surfing', 'beach', 'adventure'], bio: 'Surf coach. Best waves at Uluwatu! 🏄', age: 27 },
@@ -82,7 +82,7 @@ export const SEED_USERS = {
     { firstName: 'Chris', lastName: 'Anderson', vibes: ['beach', 'socializing', 'nightlife'], bio: 'Digital nomad. Co-working at beach clubs!', age: 31 },
   ],
 
-  'marriott-tokyo': [
+  'hotel_tokyo': [
     { firstName: 'Yuki', lastName: 'Tanaka', vibes: ['foodie', 'culture', 'nightlife'], bio: 'Food blogger. Best ramen spots! 🍜', age: 27, verified: true },
     { firstName: 'Kenji', lastName: 'Sato', vibes: ['culture', 'tech', 'gaming'], bio: 'Tech entrepreneur. Akihabara tours!', age: 32 },
     { firstName: 'Emma', lastName: 'Wilson', vibes: ['culture', 'shopping', 'art'], bio: 'English teacher exploring Japanese culture', age: 25 },
@@ -95,7 +95,7 @@ export const SEED_USERS = {
     { firstName: 'Akira', lastName: 'Ishikawa', vibes: ['tech', 'anime', 'gaming'], bio: 'Game developer. Gaming cafe hangouts!', age: 28 },
   ],
 
-  'marriott-paris': [
+  'hotel_paris': [
     { firstName: 'Antoine', lastName: 'Dubois', vibes: ['foodie', 'wine', 'culture'], bio: 'Sommelier. Best wine bars in Le Marais! 🍷', age: 34, verified: true },
     { firstName: 'Chloé', lastName: 'Martin', vibes: ['art', 'fashion', 'culture'], bio: 'Fashion designer. Exclusive atelier visits!', age: 29 },
     { firstName: 'James', lastName: 'Thompson', vibes: ['culture', 'art', 'photography'], bio: 'Art historian specializing in Impressionism', age: 31 },
@@ -108,7 +108,7 @@ export const SEED_USERS = {
     { firstName: 'Sofia', lastName: 'Lopez', vibes: ['culture', 'photography', 'cafes'], bio: 'Street photographer. Montmartre mornings ☕', age: 26 },
   ],
 
-  'marriott-dubai': [
+  'hotel_dubai': [
     { firstName: 'Ahmed', lastName: 'Al-Mansoori', vibes: ['luxury', 'dining', 'culture'], bio: 'Luxury hospitality consultant. VIP experiences! ✨', age: 36, verified: true },
     { firstName: 'Layla', lastName: 'Hassan', vibes: ['shopping', 'fashion', 'luxury'], bio: 'Personal shopper. Dubai Mall private tours', age: 29 },
     { firstName: 'Marcus', lastName: 'Johnson', vibes: ['adventure', 'desert', 'sports'], bio: 'Desert safari guide. Dune bashing expert! 🏜️', age: 31 },
@@ -121,7 +121,7 @@ export const SEED_USERS = {
     { firstName: 'Sophia', lastName: 'Williams', vibes: ['luxury', 'brunch', 'beach'], bio: 'Lifestyle blogger. Friday brunch expert!', age: 26 },
   ],
 
-  'marriott-nyc': [
+  'hotel_nyc': [
     { firstName: 'Michael', lastName: 'Chen', vibes: ['foodie', 'culture', 'art'], bio: 'Food tour guide. Best of NYC eats! 🗽', age: 32, verified: true },
     { firstName: 'Jessica', lastName: 'Rodriguez', vibes: ['art', 'broadway', 'culture'], bio: 'Broadway actress. Theatre tickets hookup!', age: 28 },
     { firstName: 'David', lastName: 'Goldstein', vibes: ['foodie', 'jazz', 'nightlife'], bio: 'Jazz club owner in Greenwich Village 🎷', age: 45, verified: true },
@@ -140,7 +140,7 @@ export const SEED_USERS = {
 // =============================================================================
 
 export const SEED_EVENTS = {
-  'marriott-lisbon': [
+  'hotel_lisbon': [
     {
       title: 'Sunset Fado Night in Alfama',
       description: 'Experience authentic Portuguese Fado music in a traditional casa de fados. Includes dinner and wine tasting.',
@@ -148,7 +148,6 @@ export const SEED_EVENTS = {
       location: 'Alfama, Lisbon',
       price: 45,
       capacity: 20,
-      bonvoyPoints: 500,
       vibes: ['culture', 'music', 'nightlife'],
       imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b',
     },
@@ -159,7 +158,6 @@ export const SEED_EVENTS = {
       location: 'Cais do Sodré',
       price: 35,
       capacity: 12,
-      bonvoyPoints: 400,
       vibes: ['foodie', 'cooking', 'culture'],
     },
     {
@@ -169,7 +167,6 @@ export const SEED_EVENTS = {
       location: 'Downtown Lisbon',
       price: 0,
       capacity: 15,
-      bonvoyPoints: 200,
       vibes: ['photography', 'culture', 'adventure'],
     },
     {
@@ -179,7 +176,6 @@ export const SEED_EVENTS = {
       location: 'Bairro Alto',
       price: 40,
       capacity: 25,
-      bonvoyPoints: 450,
       vibes: ['wine', 'socializing', 'foodie'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -191,12 +187,11 @@ export const SEED_EVENTS = {
       location: 'Cascais',
       price: 50,
       capacity: 30,
-      bonvoyPoints: 600,
       vibes: ['beach', 'adventure', 'socializing'],
     },
   ],
 
-  'marriott-barcelona': [
+  'hotel_barcelona': [
     {
       title: 'Sagrada Familia Sunrise Tour',
       description: 'Beat the crowds with an early morning guided tour of Gaudí\'s masterpiece. Coffee and pastries included.',
@@ -204,7 +199,6 @@ export const SEED_EVENTS = {
       location: 'Eixample',
       price: 55,
       capacity: 15,
-      bonvoyPoints: 600,
       vibes: ['culture', 'architecture', 'art'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -216,7 +210,6 @@ export const SEED_EVENTS = {
       location: 'Las Ramblas',
       price: 75,
       capacity: 40,
-      bonvoyPoints: 800,
       vibes: ['foodie', 'culture', 'nightlife'],
     },
     {
@@ -226,7 +219,6 @@ export const SEED_EVENTS = {
       location: 'Gothic Quarter',
       price: 65,
       capacity: 12,
-      bonvoyPoints: 700,
       vibes: ['foodie', 'cooking', 'culture'],
     },
     {
@@ -236,7 +228,6 @@ export const SEED_EVENTS = {
       location: 'Barceloneta',
       price: 0,
       capacity: 24,
-      bonvoyPoints: 300,
       vibes: ['sports', 'beach', 'socializing'],
     },
     {
@@ -246,12 +237,11 @@ export const SEED_EVENTS = {
       location: 'Gràcia',
       price: 35,
       capacity: 10,
-      bonvoyPoints: 400,
       vibes: ['photography', 'art', 'culture'],
     },
   ],
 
-  'marriott-tulum': [
+  'hotel_tulum': [
     {
       title: 'Cenote Diving Adventure',
       description: 'Explore underwater caves and cenotes with certified guide. Equipment and transportation included.',
@@ -259,7 +249,6 @@ export const SEED_EVENTS = {
       location: 'Tulum',
       price: 85,
       capacity: 8,
-      bonvoyPoints: 900,
       vibes: ['adventure', 'diving', 'nature'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -271,7 +260,6 @@ export const SEED_EVENTS = {
       location: 'Tulum Beach',
       price: 20,
       capacity: 20,
-      bonvoyPoints: 250,
       vibes: ['yoga', 'wellness', 'beach'],
     },
     {
@@ -281,7 +269,6 @@ export const SEED_EVENTS = {
       location: 'Cobá',
       price: 95,
       capacity: 16,
-      bonvoyPoints: 1000,
       vibes: ['culture', 'adventure', 'history'],
     },
     {
@@ -291,7 +278,6 @@ export const SEED_EVENTS = {
       location: 'Tulum Pueblo',
       price: 45,
       capacity: 25,
-      bonvoyPoints: 500,
       vibes: ['foodie', 'culture', 'socializing'],
     },
     {
@@ -301,12 +287,11 @@ export const SEED_EVENTS = {
       location: 'Tulum Beach',
       price: 60,
       capacity: 100,
-      bonvoyPoints: 650,
       vibes: ['nightlife', 'music', 'beach'],
     },
   ],
 
-  'marriott-bali': [
+  'hotel_bali': [
     {
       title: 'Mount Batur Sunrise Trek',
       description: 'Pre-dawn trek to volcanic summit for breathtaking sunrise views. Breakfast at the peak included.',
@@ -314,7 +299,6 @@ export const SEED_EVENTS = {
       location: 'Kintamani',
       price: 55,
       capacity: 20,
-      bonvoyPoints: 600,
       vibes: ['adventure', 'nature', 'hiking'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -326,7 +310,6 @@ export const SEED_EVENTS = {
       location: 'Ubud',
       price: 40,
       capacity: 12,
-      bonvoyPoints: 450,
       vibes: ['foodie', 'cooking', 'culture'],
     },
     {
@@ -336,7 +319,6 @@ export const SEED_EVENTS = {
       location: 'Ubud',
       price: 80,
       capacity: 15,
-      bonvoyPoints: 850,
       vibes: ['yoga', 'wellness', 'spirituality'],
     },
     {
@@ -346,7 +328,6 @@ export const SEED_EVENTS = {
       location: 'Uluwatu',
       price: 70,
       capacity: 18,
-      bonvoyPoints: 750,
       vibes: ['surfing', 'culture', 'beach'],
     },
     {
@@ -356,12 +337,11 @@ export const SEED_EVENTS = {
       location: 'Ubud',
       price: 45,
       capacity: 14,
-      bonvoyPoints: 500,
       vibes: ['adventure', 'nature', 'photography'],
     },
   ],
 
-  'marriott-tokyo': [
+  'hotel_tokyo': [
     {
       title: 'Tsukiji Fish Market Food Tour',
       description: 'Early morning tour of famous fish market with sushi breakfast. Learn about Japanese seafood culture.',
@@ -369,7 +349,6 @@ export const SEED_EVENTS = {
       location: 'Chuo',
       price: 60,
       capacity: 10,
-      bonvoyPoints: 650,
       vibes: ['foodie', 'culture', 'early-bird'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -381,7 +360,6 @@ export const SEED_EVENTS = {
       location: 'Shibuya',
       price: 35,
       capacity: 20,
-      bonvoyPoints: 400,
       vibes: ['nightlife', 'music', 'socializing'],
     },
     {
@@ -391,7 +369,6 @@ export const SEED_EVENTS = {
       location: 'Ome',
       price: 50,
       capacity: 16,
-      bonvoyPoints: 550,
       vibes: ['foodie', 'culture', 'sake'],
     },
     {
@@ -401,7 +378,6 @@ export const SEED_EVENTS = {
       location: 'Odaiba',
       price: 55,
       capacity: 25,
-      bonvoyPoints: 600,
       vibes: ['art', 'tech', 'culture'],
     },
     {
@@ -411,12 +387,11 @@ export const SEED_EVENTS = {
       location: 'Harajuku',
       price: 0,
       capacity: 15,
-      bonvoyPoints: 200,
       vibes: ['fashion', 'culture', 'photography'],
     },
   ],
 
-  'marriott-paris': [
+  'hotel_paris': [
     {
       title: 'Wine & Cheese Pairing Workshop',
       description: 'Master sommelier teaches wine and cheese pairing. Sample 6 wines and artisanal cheeses.',
@@ -424,7 +399,6 @@ export const SEED_EVENTS = {
       location: 'Le Marais',
       price: 75,
       capacity: 12,
-      bonvoyPoints: 800,
       vibes: ['wine', 'foodie', 'culture'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -436,7 +410,6 @@ export const SEED_EVENTS = {
       location: 'Saint-Germain',
       price: 85,
       capacity: 10,
-      bonvoyPoints: 900,
       vibes: ['foodie', 'cooking', 'patisserie'],
     },
     {
@@ -446,7 +419,6 @@ export const SEED_EVENTS = {
       location: 'Eiffel Tower',
       price: 55,
       capacity: 20,
-      bonvoyPoints: 600,
       vibes: ['socializing', 'wine', 'culture'],
     },
     {
@@ -456,7 +428,6 @@ export const SEED_EVENTS = {
       location: '18th Arrondissement',
       price: 30,
       capacity: 18,
-      bonvoyPoints: 350,
       vibes: ['art', 'culture', 'photography'],
     },
     {
@@ -466,12 +437,11 @@ export const SEED_EVENTS = {
       location: 'Latin Quarter',
       price: 45,
       capacity: 50,
-      bonvoyPoints: 500,
       vibes: ['music', 'nightlife', 'culture'],
     },
   ],
 
-  'marriott-dubai': [
+  'hotel_dubai': [
     {
       title: 'Desert Safari & BBQ Dinner',
       description: 'Dune bashing, camel ride, sandboarding, and traditional BBQ dinner under the stars. Full experience!',
@@ -479,7 +449,6 @@ export const SEED_EVENTS = {
       location: 'Dubai Desert',
       price: 120,
       capacity: 40,
-      bonvoyPoints: 1200,
       vibes: ['adventure', 'culture', 'dining'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -491,7 +460,6 @@ export const SEED_EVENTS = {
       location: 'Downtown Dubai',
       price: 85,
       capacity: 30,
-      bonvoyPoints: 900,
       vibes: ['luxury', 'views', 'photography'],
     },
     {
@@ -501,7 +469,6 @@ export const SEED_EVENTS = {
       location: 'Marina',
       price: 150,
       capacity: 50,
-      bonvoyPoints: 1500,
       vibes: ['luxury', 'dining', 'socializing'],
     },
     {
@@ -511,7 +478,6 @@ export const SEED_EVENTS = {
       location: 'Bur Dubai',
       price: 40,
       capacity: 20,
-      bonvoyPoints: 450,
       vibes: ['culture', 'history', 'shopping'],
     },
     {
@@ -521,12 +487,11 @@ export const SEED_EVENTS = {
       location: 'Dubai Marina',
       price: 100,
       capacity: 100,
-      bonvoyPoints: 1000,
       vibes: ['beach', 'luxury', 'socializing'],
     },
   ],
 
-  'marriott-nyc': [
+  'hotel_nyc': [
     {
       title: 'Broadway Show & Dinner',
       description: 'Premium orchestra seats to hit Broadway show with pre-theatre dinner at nearby restaurant.',
@@ -534,7 +499,6 @@ export const SEED_EVENTS = {
       location: 'Theatre District',
       price: 180,
       capacity: 20,
-      bonvoyPoints: 2000,
       vibes: ['culture', 'entertainment', 'dining'],
       isSponsored: true,
       sponsoredRank: 1,
@@ -546,7 +510,6 @@ export const SEED_EVENTS = {
       location: 'NYC',
       price: 75,
       capacity: 12,
-      bonvoyPoints: 800,
       vibes: ['foodie', 'culture', 'adventure'],
     },
     {
@@ -556,7 +519,6 @@ export const SEED_EVENTS = {
       location: 'Brooklyn',
       price: 30,
       capacity: 15,
-      bonvoyPoints: 350,
       vibes: ['art', 'photography', 'culture'],
     },
     {
@@ -566,7 +528,6 @@ export const SEED_EVENTS = {
       location: 'Manhattan',
       price: 65,
       capacity: 25,
-      bonvoyPoints: 700,
       vibes: ['nightlife', 'socializing', 'views'],
     },
     {
@@ -576,7 +537,6 @@ export const SEED_EVENTS = {
       location: 'Upper West Side',
       price: 0,
       capacity: 20,
-      bonvoyPoints: 200,
       vibes: ['fitness', 'health', 'socializing'],
     },
   ],
@@ -587,7 +547,7 @@ export const SEED_EVENTS = {
 // =============================================================================
 
 export const SEED_VENUES = {
-  'marriott-lisbon': [
+  'hotel_lisbon': [
     { name: 'Time Out Market', category: 'Food Hall', priceRange: '€€', vibes: ['foodie'] },
     { name: 'PARK Bar', category: 'Rooftop Bar', priceRange: '€€', vibes: ['nightlife', 'views'] },
     { name: 'Cervejaria Ramiro', category: 'Seafood', priceRange: '€€€', vibes: ['foodie'] },
@@ -595,7 +555,7 @@ export const SEED_VENUES = {
     { name: 'A Brasileira', category: 'Cafe', priceRange: '€', vibes: ['culture', 'coffee'] },
   ],
 
-  'marriott-barcelona': [
+  'hotel_barcelona': [
     { name: 'El Xampanyet', category: 'Tapas Bar', priceRange: '€€', vibes: ['foodie', 'traditional'] },
     { name: 'Paradiso', category: 'Cocktail Bar', priceRange: '€€€', vibes: ['nightlife', 'cocktails'] },
     { name: 'La Boqueria', category: 'Market', priceRange: '€', vibes: ['foodie', 'market'] },
@@ -603,7 +563,7 @@ export const SEED_VENUES = {
     { name: 'Els Quatre Gats', category: 'Cafe', priceRange: '€€', vibes: ['culture', 'art'] },
   ],
 
-  'marriott-tulum': [
+  'hotel_tulum': [
     { name: 'Hartwood', category: 'Farm-to-Table', priceRange: '$$$', vibes: ['foodie', 'organic'] },
     { name: 'Papaya Playa Project', category: 'Beach Club', priceRange: '$$$', vibes: ['beach', 'music'] },
     { name: 'El Asadero', category: 'Tacos', priceRange: '$', vibes: ['foodie', 'authentic'] },
@@ -611,7 +571,7 @@ export const SEED_VENUES = {
     { name: 'Batey Mojito Bar', category: 'Bar', priceRange: '$$', vibes: ['cocktails', 'authentic'] },
   ],
 
-  'marriott-bali': [
+  'hotel_bali': [
     { name: 'Locavore', category: 'Fine Dining', priceRange: '$$$', vibes: ['foodie', 'innovative'] },
     { name: 'Potato Head Beach Club', category: 'Beach Club', priceRange: '$$$', vibes: ['beach', 'sunset'] },
     { name: 'Warung Biah Biah', category: 'Indonesian', priceRange: '$', vibes: ['foodie', 'local'] },
@@ -619,7 +579,7 @@ export const SEED_VENUES = {
     { name: 'Seniman Coffee Studio', category: 'Cafe', priceRange: '$', vibes: ['coffee', 'work'] },
   ],
 
-  'marriott-tokyo': [
+  'hotel_tokyo': [
     { name: 'Tsukiji Outer Market', category: 'Market', priceRange: '¥¥', vibes: ['foodie', 'seafood'] },
     { name: 'Robot Restaurant', category: 'Entertainment', priceRange: '¥¥¥', vibes: ['unique', 'show'] },
     { name: 'Ichiran Ramen', category: 'Ramen', priceRange: '¥', vibes: ['foodie', 'authentic'] },
@@ -627,7 +587,7 @@ export const SEED_VENUES = {
     { name: 'Blue Note Tokyo', category: 'Jazz Club', priceRange: '¥¥¥', vibes: ['music', 'jazz'] },
   ],
 
-  'marriott-paris': [
+  'hotel_paris': [
     { name: 'Le Comptoir du Relais', category: 'Bistro', priceRange: '€€€', vibes: ['foodie', 'traditional'] },
     { name: 'Harry\'s New York Bar', category: 'Bar', priceRange: '€€€', vibes: ['historic', 'cocktails'] },
     { name: 'L\'As du Fallafel', category: 'Street Food', priceRange: '€', vibes: ['foodie', 'quick'] },
@@ -635,7 +595,7 @@ export const SEED_VENUES = {
     { name: 'Angelina', category: 'Patisserie', priceRange: '€€', vibes: ['sweets', 'traditional'] },
   ],
 
-  'marriott-dubai': [
+  'hotel_dubai': [
     { name: 'At.mosphere', category: 'Fine Dining', priceRange: '$$$$', vibes: ['luxury', 'views'] },
     { name: 'Zuma', category: 'Japanese', priceRange: '$$$', vibes: ['upscale', 'contemporary'] },
     { name: 'Al Mallah', category: 'Lebanese', priceRange: '$', vibes: ['authentic', 'late-night'] },
@@ -643,7 +603,7 @@ export const SEED_VENUES = {
     { name: 'La Petite Maison', category: 'French', priceRange: '$$$', vibes: ['upscale', 'mediterranean'] },
   ],
 
-  'marriott-nyc': [
+  'hotel_nyc': [
     { name: 'Katz\'s Delicatessen', category: 'Deli', priceRange: '$$', vibes: ['iconic', 'foodie'] },
     { name: 'The Dead Rabbit', category: 'Bar', priceRange: '$$', vibes: ['cocktails', 'historic'] },
     { name: 'Joe\'s Pizza', category: 'Pizza', priceRange: '$', vibes: ['classic', 'quick'] },
@@ -657,7 +617,7 @@ export const SEED_VENUES = {
 // =============================================================================
 
 export const SEED_POSTS = {
-  'marriott-lisbon': [
+  'hotel_lisbon': [
     { content: 'Who\'s down for drinks in Bairro Alto tonight? 🍷', vibes: ['nightlife', 'socializing'] },
     { content: 'Looking for brunch buddies at Time Out Market tomorrow! 🥐', vibes: ['foodie', 'brunch'] },
     { content: 'Sunset at PARK Bar in 30 mins, join me! Amazing views', vibes: ['views', 'socializing'] },
@@ -665,7 +625,7 @@ export const SEED_POSTS = {
     { content: 'Beach day at Cascais tomorrow, who\'s in?? 🏖️', vibes: ['beach', 'adventure'] },
   ],
 
-  'marriott-barcelona': [
+  'hotel_barcelona': [
     { content: 'Tapas crawl through El Born tonight, let\'s go! 🍤', vibes: ['foodie', 'nightlife'] },
     { content: 'Beach volleyball at Barceloneta in 1 hour, need players!', vibes: ['sports', 'beach'] },
     { content: 'Anyone up for rooftop drinks with Sagrada views? 🏛️', vibes: ['socializing', 'architecture'] },
@@ -673,7 +633,7 @@ export const SEED_POSTS = {
     { content: 'Razzmatazz tonight? Looking for dance crew! 💃', vibes: ['nightlife', 'dancing'] },
   ],
 
-  'marriott-tulum': [
+  'hotel_tulum': [
     { content: 'Sunrise yoga on the beach tomorrow, all welcome! 🧘', vibes: ['yoga', 'wellness'] },
     { content: 'Who wants to explore cenotes today?? 🤿', vibes: ['adventure', 'diving'] },
     { content: 'Beach club hopping tomorrow, need party crew! 🌴', vibes: ['beach', 'nightlife'] },
@@ -681,7 +641,7 @@ export const SEED_POSTS = {
     { content: 'Full moon party at Papaya Playa tonight!! Who\'s coming?', vibes: ['nightlife', 'music'] },
   ],
 
-  'marriott-bali': [
+  'hotel_bali': [
     { content: 'Sunrise trek up Mount Batur tomorrow 3am, who\'s brave? 🌄', vibes: ['adventure', 'hiking'] },
     { content: 'Surf lesson at Uluwatu in 2 hours, beginners welcome! 🏄', vibes: ['surfing', 'beach'] },
     { content: 'Yoga and smoothie bowls in Ubud this morning? 🥥', vibes: ['yoga', 'wellness'] },
@@ -689,7 +649,7 @@ export const SEED_POSTS = {
     { content: 'Beach club sunset session at Potato Head, join! 🌅', vibes: ['beach', 'socializing'] },
   ],
 
-  'marriott-tokyo': [
+  'hotel_tokyo': [
     { content: 'Ramen crawl through Shinjuku tonight, let\'s do this! 🍜', vibes: ['foodie', 'nightlife'] },
     { content: 'Karaoke in Shibuya in 1 hour, need singers (or not)! 🎤', vibes: ['karaoke', 'socializing'] },
     { content: 'Anyone up for early morning Tsukiji fish market? 5am 🐟', vibes: ['foodie', 'early-bird'] },
@@ -697,7 +657,7 @@ export const SEED_POSTS = {
     { content: 'Sake tasting in Roppongi tomorrow evening? 🍶', vibes: ['sake', 'culture'] },
   ],
 
-  'marriott-paris': [
+  'hotel_paris': [
     { content: 'Wine tasting in Le Marais tonight, who\'s classy? 🍷', vibes: ['wine', 'foodie'] },
     { content: 'Picnic at Champ de Mars tomorrow with Eiffel views! 🥖', vibes: ['culture', 'socializing'] },
     { content: 'Jazz club in Saint-Germain tonight, need music lovers! 🎷', vibes: ['music', 'nightlife'] },
@@ -705,7 +665,7 @@ export const SEED_POSTS = {
     { content: 'Croissant and coffee tour of best patisseries tomorrow! 🥐', vibes: ['foodie', 'culture'] },
   ],
 
-  'marriott-dubai': [
+  'hotel_dubai': [
     { content: 'Desert safari tonight, who\'s ready for dune bashing?? 🏜️', vibes: ['adventure', 'desert'] },
     { content: 'Beach club day at Zero Gravity tomorrow, need party crew! 🌴', vibes: ['beach', 'luxury'] },
     { content: 'Rooftop drinks with Burj Khalifa views tonight? 🏙️', vibes: ['luxury', 'socializing'] },
@@ -713,7 +673,7 @@ export const SEED_POSTS = {
     { content: 'Yacht brunch tomorrow, looking for bougie friends! ⛵', vibes: ['luxury', 'brunch'] },
   ],
 
-  'marriott-nyc': [
+  'hotel_nyc': [
     { content: 'Rooftop bar crawl through Manhattan tonight, let\'s go! 🍸', vibes: ['nightlife', 'views'] },
     { content: 'Central Park running club at 7am, join us! ☕ after 🏃', vibes: ['fitness', 'socializing'] },
     { content: 'Pizza tour: trying 5 best slices in NYC today! 🍕', vibes: ['foodie', 'adventure'] },

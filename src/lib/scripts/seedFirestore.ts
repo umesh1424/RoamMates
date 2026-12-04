@@ -99,8 +99,6 @@ async function seedUsers() {
         profileImageUrl: `https://i.pravatar.cc/300?u=${userId}`, // Random avatar
         bio: user.bio,
         vibes: user.vibes as VibeTagId[],
-        marriottBonvoyNumber: null,
-        bonvoyPoints: Math.floor(Math.random() * 5000),
         joinedAt: Timestamp.now(),
         lastActiveAt: Timestamp.now(),
         isOnline: Math.random() > 0.3, // 70% online
@@ -190,7 +188,6 @@ async function seedEvents() {
         imageUrl: event.imageUrl || null,
         isSponsored: event.isSponsored || false,
         sponsoredRank: event.sponsoredRank || null,
-        bonvoyPoints: event.bonvoyPoints,
         status: 'upcoming' as const,
         createdAt: Timestamp.now(),
         updatedAt: Timestamp.now(),

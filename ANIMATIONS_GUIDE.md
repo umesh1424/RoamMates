@@ -1,6 +1,6 @@
 # Animation Guide
 
-Complete guide to using animations in the Marriott Voyage app.
+Complete guide to using animations in the RoamMates app.
 
 ## Table of Contents
 

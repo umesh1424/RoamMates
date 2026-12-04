@@ -20,7 +20,6 @@ import {
   Switch,
   Alert,
   ActivityIndicator,
-  Linking,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { COLORS, SPACING, BORDER_RADIUS } from '../constants/theme';
@@ -118,19 +117,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
       ],
       'plain-text'
     );
-  };
-
-  const openExternalLink = async (url: string, title: string) => {
-    try {
-      const canOpen = await Linking.canOpenURL(url);
-      if (canOpen) {
-        await Linking.openURL(url);
-      } else {
-        showError(`Cannot open ${title}`);
-      }
-    } catch (error) {
-      showError(`Failed to open ${title}`);
-    }
   };
 
   if (loading || !profile || !preferences) {
@@ -292,49 +278,10 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           <View style={styles.group}>
             <TouchableOpacity
               style={styles.row}
-              onPress={() =>
-                openExternalLink('https://help.marriott.com', 'Help Center')
-              }
-            >
-              <Text style={styles.rowIcon}>❓</Text>
-              <Text style={styles.rowLabel}>Help Center</Text>
-              <Text style={styles.rowArrow}>›</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.row}
               onPress={handleReportProblem}
             >
               <Text style={styles.rowIcon}>⚠️</Text>
               <Text style={styles.rowLabel}>Report a Problem</Text>
-              <Text style={styles.rowArrow}>›</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.row}
-              onPress={() =>
-                openExternalLink(
-                  'https://www.marriott.com/about/terms-of-use.mi',
-                  'Terms of Service'
-                )
-              }
-            >
-              <Text style={styles.rowIcon}>📄</Text>
-              <Text style={styles.rowLabel}>Terms of Service</Text>
-              <Text style={styles.rowArrow}>›</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.row, styles.rowNoBorder]}
-              onPress={() =>
-                openExternalLink(
-                  'https://www.marriott.com/about/privacy.mi',
-                  'Privacy Policy'
-                )
-              }
-            >
-              <Text style={styles.rowIcon}>🔐</Text>
-              <Text style={styles.rowLabel}>Privacy Policy</Text>
               <Text style={styles.rowArrow}>›</Text>
             </TouchableOpacity>
           </View>

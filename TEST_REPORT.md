@@ -1,4 +1,4 @@
-# Marriott Connect - Test Report
+# RoamMates - Test Report
 
 **Date**: October 12, 2025
 **Status**: ✅ READY TO TEST
@@ -132,7 +132,7 @@ npx expo start --android
 ### Scenario 3: Firebase Integration
 **Expected Results:**
 
-After completing onboarding, verify in [Firestore Console](https://console.firebase.google.com/project/marriotvoyage/firestore):
+After completing onboarding, verify in [Firestore Console](https://console.firebase.google.com/):
 
 **users_public document:**
 ```typescript
@@ -143,7 +143,6 @@ After completing onboarding, verify in [Firestore Console](https://console.fireb
   profileImageUrl: "file:///path/to/photo.jpg", // or undefined
   bio: "Exploring Barcelona! 🌴", // or default
   vibes: ["adventure", "foodie", "culture"],
-  bonvoyPoints: 0,
   totalFriends: 0,
   totalPlans: 0,
   totalPosts: 0,
@@ -294,7 +293,6 @@ After completing onboarding, verify in [Firestore Console](https://console.fireb
 1. **Connect a Device:**
    ```bash
    # Open another terminal and run:
-   cd /Users/anishreddy/Projects/MarriotVoyage
    npx expo start --ios    # or --android
    ```
 
@@ -327,7 +325,7 @@ After completing onboarding, verify in [Firestore Console](https://console.fireb
 
 **Overall Status: ✅ READY FOR TESTING**
 
-The Marriott Connect app is fully implemented and ready for manual testing on a physical device or simulator. All code compiles successfully, Firebase is configured correctly, and the onboarding flow is complete with 6 polished screens.
+The RoamMates app is fully implemented and ready for manual testing on a physical device or simulator. All code compiles successfully, Firebase is configured correctly, and the onboarding flow is complete with 6 polished screens.
 
 **To test right now:**
 ```bash

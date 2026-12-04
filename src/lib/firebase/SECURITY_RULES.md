@@ -1,6 +1,6 @@
 # Firestore Security Rules
 
-This document contains the complete Firestore security rules for Marriott Connect. Copy these rules to your Firebase Console under **Firestore Database → Rules**.
+This document contains the complete Firestore security rules for RoamMates. Copy these rules to your Firebase Console under **Firestore Database → Rules**.
 
 ## How to Apply These Rules
 
@@ -68,7 +68,6 @@ service cloud.firestore {
       // Users can create their own profile
       allow create: if isOwner(userId) &&
                       request.resource.data.id == userId &&
-                      request.resource.data.bonvoyPoints == 0 &&
                       request.resource.data.totalFriends == 0 &&
                       request.resource.data.totalPlans == 0 &&
                       request.resource.data.totalPosts == 0;
@@ -78,7 +77,6 @@ service cloud.firestore {
                       // Cannot change these fields directly
                       fieldNotChanged('id') &&
                       fieldNotChanged('joinedAt') &&
-                      fieldNotChanged('bonvoyPoints') &&
                       fieldNotChanged('totalFriends') &&
                       fieldNotChanged('totalPlans') &&
                       fieldNotChanged('totalPosts');
@@ -319,7 +317,6 @@ service cloud.firestore {
 ### 1. **Protected Fields**
 Certain fields are protected from direct user modification:
 - User IDs and created timestamps
-- Counter fields (bonvoyPoints, totalFriends, totalPlans, totalPosts)
 - These should only be updated via Cloud Functions
 
 ### 2. **Friend Verification**
@@ -340,7 +337,6 @@ For production, implement Cloud Functions for:
 - Incrementing/decrementing counter fields
 - Sending notifications
 - Validating hotel bookings
-- Managing Bonvoy points
 
 ---
 

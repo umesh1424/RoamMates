@@ -11,11 +11,11 @@ import {
 } from 'react-native';
 import { COLORS, SIZES } from '../../constants/theme';
 import EventCard from '../../components/EventCard';
-import { collection, query, where, getDocs, orderBy } from 'firebase/firestore';
+import { collection, query, where, getDocs, orderBy, Query, DocumentData } from 'firebase/firestore';
 import { firestore } from '../../lib/firebase/config';
 import { useAuth } from '../../hooks/useAuth';
 
-type EventType = 'all' | 'marriott' | 'partner';
+type EventType = 'all' | 'hotel_hosted' | 'local_experience';
 
 interface Event {
   id: string;
@@ -29,10 +29,10 @@ interface Event {
   currentRSVPs: number;
   vibes: string[];
   imageUrl?: string;
-  type: 'marriott' | 'partner';
+  type: 'hotel_hosted' | 'local_experience';
   host: {
     name: string;
-    type: 'marriott' | 'partner';
+    type: 'hotel_hosted' | 'local_experience';
   };
 }
 
@@ -73,7 +73,7 @@ export default function EventsScreen() {
       }
 
       // Query events from Firestore - filter by user's hotel if available
-      let q;
+      let q: Query<DocumentData>;
       if (userHotelId) {
         q = query(
           eventsRef,
@@ -97,6 +97,9 @@ export default function EventsScreen() {
         eventsData.push({
           id: doc.id,
           ...data,
+          type: data.type === 'local_experience' || data.type === 'partner'
+            ? 'local_experience'
+            : 'hotel_hosted',
           startTime: data.startTime?.toDate() || new Date(),
           endTime: data.endTime?.toDate() || new Date(),
         } as Event);
@@ -166,19 +169,19 @@ export default function EventsScreen() {
         </Text>
       </TouchableOpacity>
       <TouchableOpacity
-        style={[styles.segment, selectedType === 'marriott' && styles.segmentActive]}
-        onPress={() => setSelectedType('marriott')}
+        style={[styles.segment, selectedType === 'hotel_hosted' && styles.segmentActive]}
+        onPress={() => setSelectedType('hotel_hosted')}
       >
-        <Text style={[styles.segmentText, selectedType === 'marriott' && styles.segmentTextActive]}>
-          Marriott
+        <Text style={[styles.segmentText, selectedType === 'hotel_hosted' && styles.segmentTextActive]}>
+          Hotel-hosted
         </Text>
       </TouchableOpacity>
       <TouchableOpacity
-        style={[styles.segment, selectedType === 'partner' && styles.segmentActive]}
-        onPress={() => setSelectedType('partner')}
+        style={[styles.segment, selectedType === 'local_experience' && styles.segmentActive]}
+        onPress={() => setSelectedType('local_experience')}
       >
-        <Text style={[styles.segmentText, selectedType === 'partner' && styles.segmentTextActive]}>
-          Partners
+        <Text style={[styles.segmentText, selectedType === 'local_experience' && styles.segmentTextActive]}>
+          Local experiences
         </Text>
       </TouchableOpacity>
     </View>

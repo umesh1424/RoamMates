@@ -1,6 +1,6 @@
 # Social Posting System - Complete Implementation
 
-This document summarizes the comprehensive social posting system implemented for Marriott Connect.
+This document summarizes the comprehensive social posting system implemented for RoamMates.
 
 ---
 
@@ -279,7 +279,7 @@ posts/
       ├── authorId: "user123"
       ├── authorName: "John Doe"
       ├── authorProfileImage: "https://..."
-      ├── hotelId: "marriott-lisbon"
+      ├── hotelId: "hotel_lisbon"
       ├── content: "Looking for dinner buddies tonight!"
       ├── vibes: ["foodie", "socializing"]
       ├── type: "manual"

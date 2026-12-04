@@ -1,6 +1,6 @@
 # Firebase Anonymous Authentication - Implementation Summary
 
-This document explains the anonymous authentication system that has been implemented for Marriott Connect.
+This document explains the anonymous authentication system that has been implemented for RoamMates.
 
 ## ✅ What Was Implemented
 
@@ -34,7 +34,6 @@ Complete CRUD operations for user profiles:
 - **Update Profile** - Modify user information
 - **Check Existence** - Verify if profile exists
 - **Discovery** - Find users by hotel, vibes, etc.
-- **Stats Management** - Bonvoy points, counters, etc.
 
 ### 5. App-Level Auth Flow (`App.tsx`)
 Smart routing logic:
@@ -200,7 +199,6 @@ const profile = await getUserProfile(userId);
 
 console.log(profile.firstName);
 console.log(profile.vibes);
-console.log(profile.bonvoyPoints);
 ```
 
 ### Updating Profile
@@ -231,7 +229,6 @@ await updateUserProfile(userId, {
 
 ### Protected Fields
 Certain fields cannot be modified directly by users:
-- `bonvoyPoints` - Only via Cloud Functions
 - `totalFriends`, `totalPlans`, `totalPosts` - Only via Cloud Functions
 - `joinedAt`, `createdAt` - Set once at creation
 
@@ -275,7 +272,7 @@ npm start
 
 ### 3. Check Firebase Console
 
-Go to [Firebase Console](https://console.firebase.google.com/project/marriotvoyage):
+Go to [Firebase Console](https://console.firebase.google.com/):
 
 **Authentication Tab:**
 - You should see an anonymous user listed
@@ -365,7 +362,6 @@ await linkWithEmail('user@example.com', 'password');
   bio: "Love to travel!",
   vibes: ["adventure", "foodie"],
   hometown: "San Francisco",
-  bonvoyPoints: 0,
   totalFriends: 0,
   totalPlans: 0,
   totalPosts: 0,

@@ -177,7 +177,7 @@ export function NoBadgesEmpty({ style }: { style?: ViewStyle }) {
     <EmptyState
       icon="🏆"
       title="No badges earned"
-      description="Complete activities to earn badges and rewards"
+      description="Badges will appear here when you earn them"
       style={style}
     />
   );
